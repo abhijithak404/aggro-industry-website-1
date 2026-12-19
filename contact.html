@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a demo — AgroSuite</title>
+  <meta name="description" content="Book a 30-minute demo of AgroSuite irrigation, plant royalty or breeding management software.">
+  <meta property="og:title" content="Book a demo — AgroSuite">
+  <meta property="og:description" content="Book a 30-minute demo of AgroSuite irrigation, plant royalty or breeding management software.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1200&h=630&fit=crop&q=80">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z' fill='%239fd36a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.className = "js" + (sessionStorage.getItem("agro-seen") ? " skip-loader" : "");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="loader" aria-hidden="true">
+    <div class="loader__in">
+      <svg class="loader__mark" viewBox="0 0 64 64"><rect class="loader__box" x="2" y="2" width="60" height="60" rx="16"/><path class="loader__leaf" d="M32 50c0-14 6-24 18-28-2 14-8 22-18 28Z"/><path class="loader__leaf l2" d="M32 50c0-12-6-20-16-22 2 12 6 18 16 22Z"/></svg>
+      <span class="loader__name">AgroSuite</span>
+      <span class="loader__bar"><i></i></span>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="logo" href="index.html" aria-label="AgroSuite home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
+        <span>AgroSuite</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="irrigation.html">Irrigation &amp; health</a>
+        <a href="royalty.html">Plant royalties</a>
+        <a href="breeding.html">Breeding</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="contact.html">Book a demo</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="irrigation.html">Irrigation &amp; health</a>
+        <a href="royalty.html">Plant royalties</a>
+        <a href="breeding.html">Breeding</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn--primary" href="contact.html">Book a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--page hero--short" data-enter>
+      <img class="hero__img" src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=2400&q=75&auto=format" alt="Rows of young maize plants seen from ground level" fetchpriority="high">
+      <div class="hero__shade"></div>
+      <div class="wrap hero__in">
+        <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contact</span></p>
+        <p class="eyebrow eyebrow--light">Book a demo</p>
+        <h1>See AgroSuite with your own crops and varieties.</h1>
+        <p class="lead">Tell us which system interests you and we will set up a 30-minute walkthrough with your own data.</p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap split">
+        <div class="split__text">
+          <p class="eyebrow">What happens next</p>
+          <h2>A demo built around your farm or programme.</h2>
+          <ul class="next" data-live>
+            <li><span>1</span><div><b>We reply within one working day</b><p>To agree a time and learn about your crops, varieties or trials.</p></div></li>
+            <li><span>2</span><div><b>We prepare your demo</b><p>Using a sample of your blocks, contracts or breeding data.</p></div></li>
+            <li><span>3</span><div><b>We walk your team through it</b><p>30 minutes online, with time for questions.</p></div></li>
+          </ul>
+          <img class="contact__img" loading="lazy" src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=75&auto=format" alt="Farmers working in a paddy field with a tractor and oxen">
+        </div>
+        <form class="form" id="demo-form" novalidate>
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><small class="err" aria-live="polite"></small></div>
+          <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required><small class="err" aria-live="polite"></small></div>
+          <div class="field"><label for="f-org">Company</label><input id="f-org" name="company" autocomplete="organization"></div>
+          <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name"></div>
+          <fieldset class="field">
+            <legend>Systems of interest</legend>
+            <label class="check"><input type="checkbox" name="system" value="Irrigation, fertigation &amp; health"> Irrigation, fertigation &amp; health</label>
+            <label class="check"><input type="checkbox" name="system" value="Plant royalty management"> Plant royalty management</label>
+            <label class="check"><input type="checkbox" name="system" value="Breeding management"> Breeding management</label>
+          </fieldset>
+          <div class="field"><label for="f-msg">What do you grow or breed?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+          <button class="btn btn--primary btn--full" type="submit"><span class="btn__text">Request a demo</span></button>
+          <p class="form__note">Or write to <a href="mailto:hello@agrosuite.example">our sales team</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo logo--light" href="index.html" aria-label="AgroSuite home">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d5a43"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
+            <span>AgroSuite</span>
+          </a>
+          <p class="footer__line">Software for growers, plant licensors and breeders.</p>
+        </div>
+        <div class="footer__cols">
+          <div><h4>Products</h4><a href="irrigation.html">Irrigation &amp; health</a><a href="royalty.html">Plant royalties</a><a href="breeding.html">Breeding</a></div>
+          <div><h4>Company</h4><a href="about.html">About us</a><a href="index.html#platform">Platform</a><a href="index.html#customers">Who we serve</a><a href="contact.html">Contact</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 AgroSuite</span>
+        <span>Photography via Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

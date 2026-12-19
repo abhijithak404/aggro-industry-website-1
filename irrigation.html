@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irrigation, fertigation & crop health management — AgroSuite</title>
+  <meta name="description" content="Schedule irrigation and fertigation by block, read soil and climate sensors, and keep scouting and spray records for audits.">
+  <meta property="og:title" content="Irrigation, fertigation & crop health management — AgroSuite">
+  <meta property="og:description" content="Schedule irrigation and fertigation by block, read soil and climate sensors, and keep scouting and spray records for audits.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=1200&h=630&fit=crop&q=80">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z' fill='%239fd36a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.className = "js" + (sessionStorage.getItem("agro-seen") ? " skip-loader" : "");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="loader" aria-hidden="true">
+    <div class="loader__in">
+      <svg class="loader__mark" viewBox="0 0 64 64"><rect class="loader__box" x="2" y="2" width="60" height="60" rx="16"/><path class="loader__leaf" d="M32 50c0-14 6-24 18-28-2 14-8 22-18 28Z"/><path class="loader__leaf l2" d="M32 50c0-12-6-20-16-22 2 12 6 18 16 22Z"/></svg>
+      <span class="loader__name">AgroSuite</span>
+      <span class="loader__bar"><i></i></span>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="logo" href="index.html" aria-label="AgroSuite home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
+        <span>AgroSuite</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="irrigation.html" aria-current="page">Irrigation &amp; health</a>
+        <a href="royalty.html">Plant royalties</a>
+        <a href="breeding.html">Breeding</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="contact.html">Book a demo</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="irrigation.html" aria-current="page">Irrigation &amp; health</a>
+        <a href="royalty.html">Plant royalties</a>
+        <a href="breeding.html">Breeding</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+      <a class="btn btn--primary" href="contact.html">Book a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--page" data-enter>
+      <img class="hero__img" src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=2400&q=75&auto=format" alt="Rows of young crops growing in dark soil" fetchpriority="high">
+      <div class="hero__shade"></div>
+      <div class="wrap hero__in">
+        <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Irrigation &amp; health</span></p>
+        <p class="eyebrow eyebrow--light">Product 01</p>
+        <h1>Irrigation, fertigation and crop health management.</h1>
+        <p class="lead">Give every block the water and nutrients it needs, and keep a full record of scouting and sprays for audits and buyers.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="contact.html">Book a demo</a>
+          <a class="btn btn--ghost" href="#features">See the features</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap split split--center">
+        <div class="split__text">
+          <p class="eyebrow">Daily view</p>
+          <h2>Every block on the farm, on one screen.</h2>
+          <p class="sub">Growers see what each block needs today, the valves run to plan, and the team is warned the moment a reading leaves its range.</p>
+          <ul class="ticks">
+            <li><b>Plan by block,</b> valve and crop stage.</li>
+            <li><b>Live readings</b> from soil, water and climate sensors.</li>
+            <li><b>Warnings</b> before a problem reaches the crop.</li>
+          </ul>
+        </div>
+        <div class="split__media">
+          <div class="app app--lg" data-live aria-label="Farm view · Today preview">
+            <div class="app__bar"><span></span><span></span><span></span><em>Farm view · Today</em></div>
+            <div class="app__body">
+              <div class="app__side">
+              <span>Overview</span>
+              <span>Blocks</span>
+              <span class="on">Irrigation</span>
+              <span>Fertigation</span>
+              <span>Scouting</span>
+              <span>Spray log</span>
+              <span>Reports</span>
+              </div>
+              <div class="app__main">
+                <div class="app__title"><b>Block B4 · Tomato</b><small>Crop stage: flowering</small></div>
+                <div class="kpis">
+                  <div><small>Soil moisture</small><b>31%</b><i class="ok">In range</i></div>
+                  <div><small>EC</small><b>2.4</b><i class="ok">Target 2.2–2.6</i></div>
+                  <div><small>pH</small><b>6.9</b><i class="warn">Above 6.5</i></div>
+                </div>
+                <div class="sched">
+                  <div class="sched__row"><span>06:00</span><div class="bar" style="--w:42%"></div><em>Valve 3 · 18 min</em></div>
+                  <div class="sched__row"><span>11:30</span><div class="bar bar--n" style="--w:64%"></div><em>Recipe F2 · 26 min</em></div>
+                  <div class="sched__row"><span>16:00</span><div class="bar" style="--w:30%"></div><em>Valve 3 · 12 min</em></div>
+                </div>
+                <div class="alert"><span aria-hidden="true">⚠</span><div><b>pH above target in B4</b>Check acid dosing before the 11:30 fertigation.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Features</p>
+          <h2>Everything the farm team needs to water, feed and protect the crop.</h2>
+        </div>
+        <div class="features">
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg></div><h3>Irrigation scheduling</h3><p>Plan runs by block, valve and crop stage. Adjust automatically for soil moisture and the weather forecast.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></div><h3>Fertigation recipes</h3><p>Set EC and pH targets per crop stage, build tank mixes and keep a log of every batch applied.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.5"/><path d="M12 14v7"/></svg></div><h3>Sensors &amp; weather</h3><p>Bring in soil-moisture probes, flow meters and weather stations through the open API.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg></div><h3>Scouting &amp; crop health</h3><p>Record pests, disease and plant condition on a phone in the field, with photos and map pins.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Spray &amp; PHI compliance</h3><p>Log every spray with product, dose and operator. Pre-harvest intervals are checked before picking.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 21h4"/></svg></div><h3>Alerts &amp; reports</h3><p>Get warned when moisture, EC or pH leave their range, and export records for audits and buyers.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mock section--dark mock--dark">
+      <div class="wrap">
+        <div class="head head--light">
+          <p class="eyebrow eyebrow--light">On desktop and in the field</p>
+          <h2>Plan from the office, record from the block.</h2>
+          <p class="sub" style="color:rgba(255,255,255,.75)">The farm map shows every block's status at a glance. In the field, the team logs scouting and sprays on their phones.</p>
+        </div>
+        <div class="devices" data-tilt data-live role="img" aria-label="Plan from the office, record from the block. Laptop and phone screens">
+          <div class="laptop">
+            <div class="laptop__screen">
+              <div class="screen">
+                <div class="s-side"><b><i></i>AgroSuite</b><span class="on">Farm map</span><span>Irrigation</span><span>Fertigation</span><span>Scouting</span><span>Spray log</span><span>Sensors</span><span>Reports</span></div>
+                <div class="s-main">
+                  <div class="s-top"><div><h4>North farm · 12 blocks</h4><small>Status by block, updated every 15 minutes</small></div><span class="s-pill">Today</span></div>
+                  <div class="s-kpis"><div><small>Soil moisture avg</small><b>33%</b><em>In range</em></div><div><small>Water today</small><b>412 m³</b><em>−6% vs plan</em></div><div><small>EC avg</small><b>2.3</b><em>On target</em></div><div><small>Alerts</small><b>2</b><em class="w">B1, C2</em></div></div>
+                  <div class="s-grid">
+                    <div class="s-card"><h5>Blocks <small>moisture status</small></h5><svg viewBox="0 0 300 166" preserveAspectRatio="xMidYMid meet"><rect width="300" height="150" rx="10" fill="#e4ecd9"/><path d="M0 104 C80 92 140 120 300 96" stroke="#b8d2e6" stroke-width="7" fill="none"/><g class="pop" style="--d:0.25s"><rect x="14" y="12" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="45" y="33" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">A1</text></g><g class="pop" style="--d:0.31s"><rect x="84" y="12" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="115" y="33" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">A2</text></g><g class="pop" style="--d:0.37s"><rect x="154" y="12" width="62" height="34" rx="6" fill="#4aa7d8" opacity=".85"/><text x="185" y="33" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">A3</text></g><g class="pop" style="--d:0.43s"><rect x="224" y="12" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="255" y="33" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">A4</text></g><g class="pop" style="--d:0.49s"><rect x="14" y="56" width="62" height="34" rx="6" fill="#e0a33b" opacity=".85"/><text x="45" y="77" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">B1</text></g><g class="pop" style="--d:0.55s"><rect x="84" y="56" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="115" y="77" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">B2</text></g><g class="pop" style="--d:0.61s"><rect x="154" y="56" width="62" height="34" rx="6" fill="#4aa7d8" opacity=".85"/><text x="185" y="77" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">B3</text></g><g class="pop" style="--d:0.67s"><rect x="224" y="56" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="255" y="77" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">B4</text></g><g class="pop" style="--d:0.73s"><rect x="14" y="114" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="45" y="135" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">C1</text></g><g class="pop" style="--d:0.79s"><rect x="84" y="114" width="62" height="34" rx="6" fill="#c8553d" opacity=".85"/><text x="115" y="135" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">C2</text></g><g class="pop" style="--d:0.85s"><rect x="154" y="114" width="62" height="34" rx="6" fill="#2f8f4e" opacity=".85"/><text x="185" y="135" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">C3</text></g><g class="pop" style="--d:0.91s"><rect x="224" y="114" width="62" height="34" rx="6" fill="#4aa7d8" opacity=".85"/><text x="255" y="135" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">C4</text></g></svg></div>
+                    <div class="s-card"><h5>Alerts &amp; tasks <small>today</small></h5><div class="s-list"><div><span><i class="s-dot r"></i>C2 · aphids above threshold</span><small>Spray</small></div><div><span><i class="s-dot w"></i>B1 · moisture low</span><small>Irrigate</small></div><div><span><i class="s-dot b"></i>A3 · fertigation F2</span><small>11:30</small></div><div><span><i class="s-dot"></i>B4 · PHI clear</span><small>Pick ok</small></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop__base"></div>
+          </div>
+          <div class="phone"><div class="screen"><div class="p-head"><b>New scouting record</b><small>C2</small></div><div class="p-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=500&q=75&auto=format" alt=""></div><div class="p-field"><label>Pest or disease</label><div>Aphids <span>▾</span></div></div><div class="p-field"><label>Severity</label><div class="p-seg"><span>Low</span><span class="on">Medium</span><span>High</span></div></div><div class="p-field"><label>Location</label><div>Row 8–14 <span>📍</span></div></div><div class="p-btn">Save record</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">In the field</p><h2>Made for the people who work the crop every day.</h2></div>
+        <div class="photos3">
+          <div><img loading="lazy" src="https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=1000&q=75&auto=format" alt="Farmer spraying a green paddy field"></div>
+          <div><img loading="lazy" src="https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=1000&q=75&auto=format" alt="Long rows of green crops across rolling fields"></div>
+          <div><img loading="lazy" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1000&q=75&auto=format" alt="Trowel and fresh potting soil"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">How it works</p><h2>From field map to daily routine in three steps.</h2></div>
+        <div class="steps">
+          <div class="step"><h3>Map your farm</h3><p>Add blocks, crops, valves and sensors. Import field boundaries or draw them on the map.</p></div>
+          <div class="step"><h3>Plan the season</h3><p>Set irrigation programmes and fertigation recipes for each crop stage.</p></div>
+          <div class="step"><h3>Run and record</h3><p>The team follows the daily plan in the field app. Every action is logged for audits.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Works with</p><h2>Connect it to the other AgroSuite systems.</h2></div>
+        <div class="cards3 cards3--two">
+          <a class="pcard" href="royalty.html">
+            <div class="pcard__img"><img loading="lazy" src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=1000&q=75&auto=format" alt="A single ripe strawberry"></div>
+            <div class="pcard__body">
+              <span class="tag">02</span>
+              <h3>Plant royalty management</h3>
+              <p>Track licensed varieties, growers and plant counts, then calculate and invoice royalties per contract and per season.</p>
+              <span class="more">View the product <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="pcard" href="breeding.html">
+            <div class="pcard__img"><img loading="lazy" src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1000&q=75&auto=format" alt="Hand planting seedlings in a propagation tray"></div>
+            <div class="pcard__body">
+              <span class="tag">03</span>
+              <h3>Breeding management</h3>
+              <p>Plan crosses, record pedigrees, score selections in trials and move the best lines toward commercial release.</p>
+              <span class="more">View the product <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=2000&q=75&auto=format" alt="Dense green crop beside a ripening field">
+      <div class="wrap">
+        <h2>See irrigation and crop health with your own blocks.</h2>
+        <p>We set up a demo farm with your crops and walk your team through a typical day.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="contact.html">Book a demo</a>
+          <a class="btn btn--ghost" href="index.html#products">See all products</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo logo--light" href="index.html" aria-label="AgroSuite home">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d5a43"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
+            <span>AgroSuite</span>
+          </a>
+          <p class="footer__line">Software for growers, plant licensors and breeders.</p>
+        </div>
+        <div class="footer__cols">
+          <div><h4>Products</h4><a href="irrigation.html">Irrigation &amp; health</a><a href="royalty.html">Plant royalties</a><a href="breeding.html">Breeding</a></div>
+          <div><h4>Company</h4><a href="about.html">About us</a><a href="index.html#platform">Platform</a><a href="index.html#customers">Who we serve</a><a href="contact.html">Contact</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 AgroSuite</span>
+        <span>Photography via Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

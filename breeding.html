@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breeding management — AgroSuite</title>
+  <meta name="description" content="Plan crosses, track pedigrees, score field trials and move the best plant lines toward commercial release.">
+  <meta property="og:title" content="Breeding management — AgroSuite">
+  <meta property="og:description" content="Plan crosses, track pedigrees, score field trials and move the best plant lines toward commercial release.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1200&h=630&fit=crop&q=80">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d2e'/%3E%3Cpath d='M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z' fill='%239fd36a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.className = "js" + (sessionStorage.getItem("agro-seen") ? " skip-loader" : "");</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="loader" aria-hidden="true">
+    <div class="loader__in">
+      <svg class="loader__mark" viewBox="0 0 64 64"><rect class="loader__box" x="2" y="2" width="60" height="60" rx="16"/><path class="loader__leaf" d="M32 50c0-14 6-24 18-28-2 14-8 22-18 28Z"/><path class="loader__leaf l2" d="M32 50c0-12-6-20-16-22 2 12 6 18 16 22Z"/></svg>
+      <span class="loader__name">AgroSuite</span>
+      <span class="loader__bar"><i></i></span>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="logo" href="index.html" aria-label="AgroSuite home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
+        <span>AgroSuite</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="irrigation.html">Irrigation &amp; health</a>
+        <a href="royalty.html">Plant royalties</a>
+        <a href="breeding.html" aria-current="page">Breeding</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="contact.html">Book a demo</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="irrigation.html">Irrigation &amp; health</a>
+        <a href="royalty.html">Plant royalties</a>
+        <a href="breeding.html" aria-current="page">Breeding</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+      <a class="btn btn--primary" href="contact.html">Book a demo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--page" data-enter>
+      <img class="hero__img" src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=2400&q=75&auto=format" alt="Seedlings growing in black nursery pots" fetchpriority="high">
+      <div class="hero__shade"></div>
+      <div class="wrap hero__in">
+        <p class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Breeding</span></p>
+        <p class="eyebrow eyebrow--light">Product 03</p>
+        <h1>Breeding management from first cross to new variety.</h1>
+        <p class="lead">Breeders plan the season's crosses, follow every seedling through selection, and compare lines across trial sites.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="contact.html">Book a demo</a>
+          <a class="btn btn--ghost" href="#features">See the features</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap split split--center">
+        <div class="split__text">
+          <p class="eyebrow">Line view</p>
+          <h2>Every line with its parents, scores and next step.</h2>
+          <p class="sub">Open any seedling or selection to see where it came from, how it scored at each trial site, and what stage of the pipeline it has reached.</p>
+          <ul class="ticks">
+            <li><b>Full pedigree</b> back through every ancestor.</li>
+            <li><b>Trial scores</b> from every site and season.</li>
+            <li><b>Selection stage</b> and the decision behind it.</li>
+          </ul>
+        </div>
+        <div class="split__media">
+          <div class="app app--lg" data-live aria-label="Breeding · Programme 2026 preview">
+            <div class="app__bar"><span></span><span></span><span></span><em>Breeding · Programme 2026</em></div>
+            <div class="app__body">
+              <div class="app__side">
+              <span>Programmes</span>
+              <span>Crosses</span>
+              <span>Seedlings</span>
+              <span class="on">Pedigree</span>
+              <span>Trials</span>
+              <span>Selections</span>
+              <span>Releases</span>
+              </div>
+              <div class="app__main">
+                <div class="app__title"><b>Line SB-24-118</b><small>Strawberry · Selection stage 3</small></div>
+                <svg class="tree" viewBox="0 0 320 130" role="img" aria-label="Pedigree tree with two parents and two trial results">
+                  <g class="tree__lines"><path class="draw" d="M60 22v16h100v20M260 22v16H160M60 92v-16h100v-18M260 92v-16H160"/></g>
+                  <g class="tree__nodes">
+                    <rect x="20" y="6" width="80" height="22" rx="6"/><text x="60" y="21">SB-19-04</text>
+                    <rect x="220" y="6" width="80" height="22" rx="6"/><text x="260" y="21">SB-20-77</text>
+                    <rect class="hl" x="110" y="47" width="100" height="24" rx="6"/><text class="hl" x="160" y="63">SB-24-118</text>
+                    <rect x="20" y="88" width="80" height="22" rx="6"/><text x="60" y="103">Trial A · 8.4</text>
+                    <rect x="220" y="88" width="80" height="22" rx="6"/><text x="260" y="103">Trial C · 7.9</text>
+                  </g>
+                </svg>
+                <div class="chips"><span class="chip">Yield <b>8.6</b></span><span class="chip">Firmness <b>7.9</b></span><span class="chip">Flavour <b>8.8</b></span><span class="chip">Disease <b>R</b></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Features</p>
+          <h2>Everything a breeding programme needs, from the glasshouse to the trial field.</h2>
+        </div>
+        <div class="features">
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12"/><path d="M9 7h6M9 17h6"/></svg></div><h3>Cross planning</h3><p>Choose parent lines against breeding targets and keep a log of pollinations and seed harvested.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-5h12v5"/></svg></div><h3>Pedigree tracking</h3><p>Trace every seedling and selection back through its parents and grandparents.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></div><h3>Labels &amp; IDs</h3><p>Give every seedling, plot and sample its own ID and print barcode labels for the field.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></div><h3>Trial design &amp; scoring</h3><p>Lay out trials across sites and score traits on a phone or tablet, offline when needed.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></svg></div><h3>Selection pipeline</h3><p>Move lines through each selection stage, with scores and notes for every decision.</p></div>
+          <div class="feat"><div class="feat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l-3-3c1.5-5 5-8 10-8 0 5-3 8.5-8 10Z"/><path d="M9 12H5l2-4h4M12 15v4l4-2v-4"/></svg></div><h3>Release to licensing</h3><p>Send a released variety straight into the royalty system, ready for its first licences.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mock section--dark mock--dark">
+      <div class="wrap">
+        <div class="head head--light">
+          <p class="eyebrow eyebrow--light">On desktop and in the trial field</p>
+          <h2>Compare lines on screen, score plots in the field.</h2>
+          <p class="sub" style="color:rgba(255,255,255,.75)">Breeders see every plot of a trial as a heatmap and pick the lines to advance. Scorers rate traits plot by plot on a phone.</p>
+        </div>
+        <div class="devices" data-tilt data-live role="img" aria-label="Compare lines on screen, score plots in the field. Laptop and phone screens">
+          <div class="laptop">
+            <div class="laptop__screen">
+              <div class="screen">
+                <div class="s-side"><b><i></i>AgroSuite</b><span>Programmes</span><span>Crosses</span><span>Seedlings</span><span class="on">Trials</span><span>Selections</span><span>Pedigree</span><span>Releases</span></div>
+                <div class="s-main">
+                  <div class="s-top"><div><h4>Trial A · Strawberry 2026</h4><small>72 plots · 3 reps · scored 18 May</small></div><span class="s-pill">Site North</span></div>
+                  <div class="s-kpis"><div><small>Plots scored</small><b>72 / 72</b><em>Complete</em></div><div><small>Lines in trial</small><b>24</b><em>3 reps each</em></div><div><small>Top yield</small><b>8.6</b><em>SB-24-118</em></div><div><small>To review</small><b>5</b><em class="w">Stage 3</em></div></div>
+                  <div class="s-grid">
+                    <div class="s-card"><h5>Overall score by plot <small>darker = higher</small></h5><svg viewBox="0 0 298 130" preserveAspectRatio="xMidYMid meet"><rect class="pop" style="--d:0.200s" x="0" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.43"/><rect class="pop" style="--d:0.212s" x="25" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.28"/><rect class="pop" style="--d:0.224s" x="50" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.70"/><rect class="pop" style="--d:0.236s" x="75" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.21"/><rect class="pop" style="--d:0.248s" x="100" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.61"/><rect class="pop" style="--d:0.260s" x="125" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.46"/><rect class="pop" style="--d:0.272s" x="150" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.20"/><rect class="pop" style="--d:0.284s" x="175" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.58"/><rect class="pop" style="--d:0.296s" x="200" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.18"/><rect class="pop" style="--d:0.308s" x="225" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.52"/><rect class="pop" style="--d:0.320s" x="250" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.21"/><rect class="pop" style="--d:0.332s" x="275" y="0" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.23"/><rect class="pop" style="--d:0.344s" x="0" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.51"/><rect class="pop" style="--d:0.356s" x="25" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.85"/><rect class="pop" style="--d:0.368s" x="50" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.26"/><rect class="pop" style="--d:0.380s" x="75" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.34"/><rect class="pop" style="--d:0.392s" x="100" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="1.00"/><rect class="pop" style="--d:0.404s" x="125" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.96"/><rect class="pop" style="--d:0.416s" x="150" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.64"/><rect class="pop" style="--d:0.428s" x="175" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.49"/><rect class="pop" style="--d:0.440s" x="200" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.98"/><rect class="pop" style="--d:0.452s" x="225" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.19"/><rect class="pop" style="--d:0.464s" x="250" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.88"/><rect class="pop" style="--d:0.476s" x="275" y="22" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.40"/><rect class="pop" style="--d:0.488s" x="0" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.27"/><rect class="pop" style="--d:0.500s" x="25" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.25"/><rect class="pop" style="--d:0.512s" x="50" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.41"/><rect class="pop" style="--d:0.524s" x="75" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.84"/><rect class="pop" style="--d:0.536s" x="100" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.30"/><rect class="pop" style="--d:0.548s" x="125" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.64"/><rect class="pop" style="--d:0.560s" x="150" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.69"/><rect class="pop" style="--d:0.572s" x="175" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.47"/><rect class="pop" style="--d:0.584s" x="200" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.62"/><rect class="pop" style="--d:0.596s" x="225" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.20"/><rect class="pop" style="--d:0.608s" x="250" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.20"/><rect class="pop" style="--d:0.620s" x="275" y="44" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.33"/><rect class="pop" style="--d:0.632s" x="0" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.73"/><rect class="pop" style="--d:0.644s" x="25" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.51"/><rect class="pop" style="--d:0.656s" x="50" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.42"/><rect class="pop" style="--d:0.668s" x="75" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.65"/><rect class="pop" style="--d:0.680s" x="100" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.54"/><rect class="pop" style="--d:0.692s" x="125" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.40"/><rect class="pop" style="--d:0.704s" x="150" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.83"/><rect class="pop" style="--d:0.716s" x="175" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.74"/><rect class="pop" style="--d:0.728s" x="200" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="1.00"/><rect class="pop" style="--d:0.740s" x="225" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.64"/><rect class="pop" style="--d:0.752s" x="250" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.60"/><rect class="pop" style="--d:0.764s" x="275" y="66" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.89"/><rect class="pop" style="--d:0.776s" x="0" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.77"/><rect class="pop" style="--d:0.788s" x="25" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.39"/><rect class="pop" style="--d:0.800s" x="50" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="1.00"/><rect class="pop" style="--d:0.812s" x="75" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.25"/><rect class="pop" style="--d:0.824s" x="100" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.51"/><rect class="pop" style="--d:0.836s" x="125" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.79"/><rect class="pop" style="--d:0.848s" x="150" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.28"/><rect class="pop" style="--d:0.860s" x="175" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.57"/><rect class="pop" style="--d:0.872s" x="200" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.18"/><rect class="pop" style="--d:0.884s" x="225" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.72"/><rect class="pop" style="--d:0.896s" x="250" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.80"/><rect class="pop" style="--d:0.908s" x="275" y="88" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.64"/><rect class="pop" style="--d:0.920s" x="0" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.89"/><rect class="pop" style="--d:0.932s" x="25" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.42"/><rect class="pop" style="--d:0.944s" x="50" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.74"/><rect class="pop" style="--d:0.956s" x="75" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.66"/><rect class="pop" style="--d:0.968s" x="100" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.64"/><rect class="pop" style="--d:0.980s" x="125" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.54"/><rect class="pop" style="--d:0.992s" x="150" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.86"/><rect class="pop" style="--d:1.004s" x="175" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.95"/><rect class="pop" style="--d:1.016s" x="200" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.55"/><rect class="pop" style="--d:1.028s" x="225" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.71"/><rect class="pop" style="--d:1.040s" x="250" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.20"/><rect class="pop" style="--d:1.052s" x="275" y="110" width="22" height="19" rx="4" fill="#2f8f4e" fill-opacity="0.75"/></svg></div>
+                    <div class="s-card"><h5>Top lines <small>avg score</small></h5><div class="s-list"><div><span><i class="s-dot"></i>SB-24-118</span><small>8.6</small></div><div><span><i class="s-dot"></i>SB-24-073</span><small>8.3</small></div><div><span><i class="s-dot"></i>SB-23-210</span><small>8.1</small></div><div><span><i class="s-dot w"></i>SB-24-009</span><small>7.4</small></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop__base"></div>
+          </div>
+          <div class="phone"><div class="screen"><div class="p-head"><b>Plot A-12-3</b><small>SB-24-118</small></div><div class="p-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=500&q=75&auto=format" alt=""></div><div class="p-card"><div class="p-rate"><span>Yield</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></i></div><div class="p-rate"><span>Firmness</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></i></div><div class="p-rate"><span>Flavour</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></i></div><div class="p-rate"><span>Disease</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></i></div></div><div class="p-field"><label>Note</label><div>Large, glossy fruit</div></div><div class="p-btn">Save &amp; next plot</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">In the field</p><h2>From the lab bench to the trial plot.</h2></div>
+        <div class="photos3">
+          <div><img loading="lazy" src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1000&q=75&auto=format" alt="Scientist working at a microscope in a laboratory"></div>
+          <div><img loading="lazy" src="https://images.unsplash.com/photo-1458014854819-1a40aa70211c?w=1000&q=75&auto=format" alt="A single green sprout growing from soil"></div>
+          <div><img loading="lazy" src="https://images.unsplash.com/photo-1597916829826-02e5bb4a54e0?w=1000&q=75&auto=format" alt="Young onion plant being lifted from the soil"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">How it works</p><h2>From the first cross to a released variety in three steps.</h2></div>
+        <div class="steps">
+          <div class="step"><h3>Plan the crosses</h3><p>Choose parents against your targets and record every pollination and seed lot.</p></div>
+          <div class="step"><h3>Score the trials</h3><p>Plant seedlings and selections across sites and score them in the field app.</p></div>
+          <div class="step"><h3>Select and release</h3><p>Advance the best lines stage by stage and release the winner to licensing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Works with</p><h2>Connect it to the other AgroSuite systems.</h2></div>
+        <div class="cards3 cards3--two">
+          <a class="pcard" href="irrigation.html">
+            <div class="pcard__img"><img loading="lazy" src="https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?w=1000&q=75&auto=format" alt="Water spraying over young leafy crops"></div>
+            <div class="pcard__body">
+              <span class="tag">01</span>
+              <h3>Irrigation, fertigation &amp; health management</h3>
+              <p>Schedule water and nutrients by block, read soil and climate sensors, and log scouting and spray records in one place.</p>
+              <span class="more">View the product <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+          <a class="pcard" href="royalty.html">
+            <div class="pcard__img"><img loading="lazy" src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=1000&q=75&auto=format" alt="A single ripe strawberry"></div>
+            <div class="pcard__body">
+              <span class="tag">02</span>
+              <h3>Plant royalty management</h3>
+              <p>Track licensed varieties, growers and plant counts, then calculate and invoice royalties per contract and per season.</p>
+              <span class="more">View the product <i aria-hidden="true">→</i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2000&q=75&auto=format" alt="Golden field at sunset">
+      <div class="wrap">
+        <h2>See breeding management with your own programme.</h2>
+        <p>We import a sample of your crosses and trial data and show a full selection season.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="contact.html">Book a demo</a>
+          <a class="btn btn--ghost" href="index.html#products">See all products</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo logo--light" href="index.html" aria-label="AgroSuite home">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d5a43"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
+            <span>AgroSuite</span>
+          </a>
+          <p class="footer__line">Software for growers, plant licensors and breeders.</p>
+        </div>
+        <div class="footer__cols">
+          <div><h4>Products</h4><a href="irrigation.html">Irrigation &amp; health</a><a href="royalty.html">Plant royalties</a><a href="breeding.html">Breeding</a></div>
+          <div><h4>Company</h4><a href="about.html">About us</a><a href="index.html#platform">Platform</a><a href="index.html#customers">Who we serve</a><a href="contact.html">Contact</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 AgroSuite</span>
+        <span>Photography via Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
