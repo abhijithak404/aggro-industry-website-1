@@ -78,7 +78,7 @@ FOOT = f'''
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d5a43"/><path d="M16 25c0-7 3-12 9-14-1 7-4 11-9 14Zm0 0c0-6-3-10-8-11 1 6 3 9 8 11Z" fill="#9fd36a"/></svg>
             <span>AgroSuite</span>
           </a>
-          <p class="footer__line">Software for growers, plant licensors and breeders.</p>
+          <p class="footer__line">Software for breeders, plant licensors and growers.</p>
         </div>
         <div class="footer__cols">
           <div><h4>Products</h4><a href="irrigation.html">Irrigation &amp; health</a><a href="royalty.html">Plant royalties</a><a href="breeding.html">Breeding</a></div>
@@ -116,6 +116,16 @@ def page_hero(pid, alt, crumb, eyebrow, h1, lead, second):
 '''
 
 ICONS = {
+ "play": '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5v-7Z"/>',
+ "spark": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16v4M17 18h4"/>',
+ "box": '<path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="m4 7 8 4 8-4M12 11v10"/>',
+ "pin": '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+ "mobile": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ "home": '<path d="M4 11 12 4l8 7v9H4v-9Z"/><path d="M10 20v-5h4v5"/>',
+ "warn": '<path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 16.6v.1"/>',
+ "scan": '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+ "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
+ "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
  "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
  "flask": '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
  "signal": '<path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.5"/><path d="M12 14v7"/>',
@@ -180,9 +190,9 @@ def steps(h2, items):
 '''
 
 PRODUCTS = {
- "irrigation.html": ("1515150144380-bca9f1650ed9", "Water spraying over young leafy crops", "01", "Irrigation, fertigation &amp; health management", "Schedule water and nutrients by block, read soil and climate sensors, and log scouting and spray records in one place."),
- "royalty.html": ("1601004890684-d8cbf643f5f2", "A single ripe strawberry", "02", "Plant royalty management", "Track licensed varieties, growers and plant counts, then calculate and invoice royalties per contract and per season."),
- "breeding.html": ("1530836369250-ef72a3f5cda8", "Hand planting seedlings in a propagation tray", "03", "Breeding management", "Plan crosses, record pedigrees, score selections in trials and move the best lines toward commercial release."),
+ "irrigation.html": ("1515150144380-bca9f1650ed9", "Water spraying over young leafy crops", "01", "Irrigation, fertilisation &amp; health management", "Record daily water and soil readings, control fertiliser and pesticide stock, and treat crop problems from first report to safe harvest."),
+ "royalty.html": ("1601004890684-d8cbf643f5f2", "A single ripe strawberry", "02", "Plant royalty management", "License plant varieties, track every plant from nursery to field, and collect every R&amp;D fee and royalty owed."),
+ "breeding.html": ("1530836369250-ef72a3f5cda8", "Hand planting seedlings in a propagation tray", "03", "Breeding management", "Register germplasm, plan crosses, score trials offline and rank the best material for the next selection stage."),
 }
 def pcard(href, pid=None, more="View the product"):
     p = PRODUCTS[href]
@@ -321,16 +331,6 @@ def hbars(rows):
         out.append(f'<text x="0" y="{y + 12}" font-size="10.5" fill="#13221c">{l}</text><rect x="92" y="{y + 2}" width="180" height="12" rx="6" fill="#eef3ec"/><rect class="gl" style="--d:{.3 + i * .1:.2f}s" x="92" y="{y + 2}" width="{v * 1.8:.0f}" height="12" rx="6" fill="#2f8f4e"/><text x="300" y="{y + 12}" font-size="10" text-anchor="end" fill="#5a6a62">{t}</text>')
     return f'<svg viewBox="0 0 300 {len(rows) * 26 + 4}" preserveAspectRatio="xMidYMid meet">{"".join(out)}</svg>'
 
-def farm_map():
-    cols = ["#2f8f4e", "#2f8f4e", "#4aa7d8", "#2f8f4e", "#e0a33b", "#2f8f4e", "#4aa7d8", "#2f8f4e", "#2f8f4e", "#c8553d", "#2f8f4e", "#4aa7d8"]
-    names = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4"]
-    out = ['<rect width="300" height="150" rx="10" fill="#e4ecd9"/><path d="M0 104 C80 92 140 120 300 96" stroke="#b8d2e6" stroke-width="7" fill="none"/>']
-    for i, (c, n) in enumerate(zip(cols, names)):
-        x = 14 + (i % 4) * 70; y = 12 + (i // 4) * 44
-        if y > 90: y += 14
-        out.append(f'<g class="pop" style="--d:{.25 + i * .06:.2f}s"><rect x="{x}" y="{y}" width="62" height="34" rx="6" fill="{c}" opacity=".85"/><text x="{x + 31}" y="{y + 21}" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">{n}</text></g>')
-    return f'<svg viewBox="0 0 300 166" preserveAspectRatio="xMidYMid meet">{"".join(out)}</svg>'
-
 def heatmap():
     import random
     random.seed(7); out = []
@@ -345,67 +345,67 @@ def lst(rows):
     return '<div class="s-list">' + "".join(f'<div><span><i class="s-dot{(" " + d) if d else ""}"></i>{a}</span><small>{b}</small></div>' for d, a, b in rows) + "</div>"
 
 HOME_MOCK = mock("section--tint", "On every screen", "One platform in the office, the trial plot and the field.",
-  "Managers plan and report on the desktop. Field teams record water, sprays and trial scores on their phones, even without signal.",
-  laptop(["Overview", "Irrigation", "Crop health", "Royalties", "Breeding", "Reports"], "Overview", "Good morning", "Overview across all three systems", "Season 2026",
-    [("Blocks irrigated today", "24 / 26", "On plan", 0), ("Declarations received", "38 / 42", "4 due", 1), ("Trial plots scored", "1,120", "+86 this week", 0), ("Open health alerts", "3", "Check B4", 1)],
-    '<h5>Water applied this week <small>m³ per day</small></h5>' + bars([62, 70, 58, 81, 76, 88, 66], ["M", "T", "W", "T", "F", "S", "S"]),
-    '<h5>Today <small>3 teams</small></h5>' + lst([("b", "Irrigate B4 · Valve 3", "06:00"), ("w", "Scout C2 for aphids", "09:00"), ("", "Score Trial A, row 12", "10:30"), ("", "Invoice Grower 0142", "14:00")])),
+  "Managers follow the day on the desktop. Field teams record readings, crop health and trial scores on their phones, even without signal.",
+  laptop(["Overview", "Field readings", "Crop health", "Royalties", "Breeding", "Reports"], "Overview", "Good morning", "Overview across all three systems", "Season 2026",
+    [("Fields recorded today", "24 / 26", "2 missing", 1), ("Deliveries verified", "38 / 42", "4 to check", 1), ("Trial plots scored", "1,120", "+86 this week", 0), ("Open health cases", "3", "1 new today", 1)],
+    '<h5>Field readings this week <small>per day</small></h5>' + bars([88, 92, 84, 96, 92, 80, 88], ["M", "T", "W", "T", "F", "S", "S"], "#2f8f4e"),
+    '<h5>Latest activity <small>today</small></h5>' + lst([("", "North 3 · reading saved", "06:12"), ("w", "South 2 · health case", "08:40"), ("", "Trial A · row 12 scored", "10:30"), ("", "DN-0412 · verified", "11:05")])),
   phone('<div class="p-head"><b>Today</b><small>Field app</small></div>'
         f'<div class="p-photo"><img loading="lazy" src="{img("1586771107445-d3ca888129ff", 500)}" alt=""></div>'
-        '<div class="p-card"><b>Irrigate block B4</b><small>Valve 3 · 18 min · 06:00</small></div>'
-        '<div class="p-card"><b>Scout block C2</b><small>Aphid check · 09:00</small></div>'
-        '<div class="p-card"><b>Score Trial A</b><small>Row 12 · 24 plots left</small></div>'
-        '<div class="p-btn">Start next task</div>'))
+        '<div class="p-card"><b>North 3 · reading</b><small>EC 2.4 · pH 6.3 · moisture 31%</small></div>'
+        '<div class="p-card"><b>South 2 · health case</b><small>3 photos sent</small></div>'
+        '<div class="p-card"><b>Trial A · scores</b><small>Row 12 · 24 plots left</small></div>'
+        '<div class="p-btn">Add a record</div>'))
 
-MOCK_IRR = mock("section--dark mock--dark", "On desktop and in the field", "Plan from the office, record from the block.",
-  "The farm map shows every block's status at a glance. In the field, the team logs scouting and sprays on their phones.",
-  laptop(["Farm map", "Irrigation", "Fertigation", "Scouting", "Spray log", "Sensors", "Reports"], "Farm map", "North farm · 12 blocks", "Status by block, updated every 15 minutes", "Today",
-    [("Soil moisture avg", "33%", "In range", 0), ("Water today", "412 m³", "−6% vs plan", 0), ("EC avg", "2.3", "On target", 0), ("Alerts", "2", "B1, C2", 1)],
-    '<h5>Blocks <small>moisture status</small></h5>' + farm_map(),
-    '<h5>Alerts &amp; tasks <small>today</small></h5>' + lst([("r", "C2 · aphids above threshold", "Spray"), ("w", "B1 · moisture low", "Irrigate"), ("b", "A3 · fertigation F2", "11:30"), ("", "B4 · PHI clear", "Pick ok")])),
-  phone('<div class="p-head"><b>New scouting record</b><small>C2</small></div>'
+MOCK_IRR = mock("section--dark mock--dark", "In the office and in the field", "Readings from the field, checked in the office.",
+  "Field staff enter the day's readings on an Android phone. The dashboard shows which fields are recorded, which are missing and which values need a second look.",
+  laptop(["Dashboard", "Records", "Reports", "Stock", "Suppliers", "Harvest", "Crop clinic"], "Dashboard", "Today · 12 fields", "Submissions, missing fields and data quality", "Today",
+    [("Recorded today", "10 / 12", "2 missing", 1), ("Flagged values", "3", "To review", 1), ("Sync conflicts", "1", "To review", 1), ("Open health cases", "4", "1 new today", 0)],
+    '<h5>Water EC <small>North 3 · last 7 days</small></h5>' + bars([72, 75, 70, 78, 82, 76, 80], ["M", "T", "W", "T", "F", "S", "S"]),
+    '<h5>Needs attention <small>today</small></h5>' + lst([("r", "South 2 · water pH 7.9", "Flagged"), ("w", "East 1 · no reading", "Missing"), ("w", "North 4 · two readings", "Review"), ("r", "South 2 · pre-harvest", "Wait")])),
+  phone('<div class="p-head"><b>Daily reading</b><small>Offline</small></div>'
         f'<div class="p-photo"><img loading="lazy" src="{img("1592982537447-7440770cbfc9", 500)}" alt=""></div>'
-        '<div class="p-field"><label>Pest or disease</label><div>Aphids <span>▾</span></div></div>'
-        '<div class="p-field"><label>Severity</label><div class="p-seg"><span>Low</span><span class="on">Medium</span><span>High</span></div></div>'
-        '<div class="p-field"><label>Location</label><div>Row 8–14 <span>📍</span></div></div>'
-        '<div class="p-btn">Save record</div>'))
+        '<div class="p-field"><label>Field</label><div>North 3 <span>▾</span></div></div>'
+        '<div class="p-field"><label>Water EC</label><div>2.4 <span>✓</span></div></div>'
+        '<div class="p-field"><label>Water pH</label><div>6.3 <span>✓</span></div></div>'
+        '<div class="p-btn">Save reading</div>'))
 
-MOCK_ROY = mock("section--dark mock--dark", "On desktop and in the grower portal", "Royalties in the office, declarations from every grower.",
-  "The licensing team follows royalties by variety and territory. Growers and nurseries declare their plants from their own phone.",
-  laptop(["Dashboard", "Varieties", "Contracts", "Licensees", "Declarations", "Invoices", "Reports"], "Dashboard", "Season 2026 royalties", "All territories · all varieties", "EUR",
-    [("Invoiced", "€ 486k", "+12% vs 2025", 0), ("Paid", "€ 391k", "80% of invoiced", 0), ("Declarations", "38 / 42", "4 due", 1), ("Licensees", "42", "6 territories", 0)],
+MOCK_ROY = mock("section--dark mock--dark", "In the portal and the grower app", "Royalties in the office, plantings confirmed from the field.",
+  "The licensor follows charges, deliveries and payments in the web portal. Growers order plants and confirm each planting from their phone.",
+  laptop(["Dashboard", "Varieties", "Licences", "Orders", "Deliveries", "Reconciliation", "Finance"], "Dashboard", "Royalties 2026", "All countries · all varieties", "EUR",
+    [("Charged", "€ 486k", "+12% vs 2025", 0), ("Collected", "€ 391k", "80% of charged", 0), ("Deliveries verified", "38 / 42", "4 to check", 1), ("Licensed nurseries", "18", "6 countries", 0)],
     '<h5>Royalties by variety <small>€ thousands</small></h5>' + hbars([("Strawberry SB-7", 92, "€ 168k"), ("Blueberry BL-3", 64, "€ 117k"), ("Strawberry SB-9", 48, "€ 88k"), ("Raspberry RS-2", 36, "€ 66k"), ("Blackberry BK-1", 26, "€ 47k")]),
-    '<h5>Latest invoices <small>this week</small></h5>' + lst([("", "Grower 0142 · SB-7", "Paid"), ("", "Grower 0217 · BL-3", "Paid"), ("w", "Nursery 0031 · RS-2", "Sent"), ("r", "Grower 0388 · SB-9", "Overdue")])),
-  phone('<div class="p-head"><b>Declare plants</b><small>2026</small></div>'
+    '<h5>Delivery notes <small>this week</small></h5>' + lst([("", "DN-0412 · SB-7", "Verified"), ("", "DN-0415 · BL-3", "Verified"), ("w", "DN-0418 · RS-2", "To verify"), ("r", "DN-0421 · SB-9", "Query")])),
+  phone('<div class="p-head"><b>Confirm planting</b><small>DN-0412</small></div>'
         f'<div class="p-photo"><img loading="lazy" src="{img("1464965911861-746a04b4bca6", 500)}" alt=""></div>'
-        '<div class="p-field"><label>Variety</label><div>Strawberry SB-7 <span>▾</span></div></div>'
-        '<div class="p-field"><label>Plants planted</label><div>120,000</div></div>'
-        '<div class="p-field"><label>Planting date</label><div>12 Mar 2026</div></div>'
-        '<div class="p-btn">Submit declaration</div>'))
+        '<div class="p-field"><label>Variety</label><div>Strawberry SB-7</div></div>'
+        '<div class="p-field"><label>Plants delivered</label><div>120,000</div></div>'
+        '<div class="p-field"><label>Field</label><div>North 3 · 4.2 ha <span>▾</span></div></div>'
+        '<div class="p-btn">Confirm planting</div>'))
 
-MOCK_BRD = mock("section--dark mock--dark", "On desktop and in the trial field", "Compare lines on screen, score plots in the field.",
-  "Breeders see every plot of a trial as a heatmap and pick the lines to advance. Scorers rate traits plot by plot on a phone.",
-  laptop(["Programmes", "Crosses", "Seedlings", "Trials", "Selections", "Pedigree", "Releases"], "Trials", "Trial A · Strawberry 2026", "72 plots · 3 reps · scored 18 May", "Site North",
-    [("Plots scored", "72 / 72", "Complete", 0), ("Lines in trial", "24", "3 reps each", 0), ("Top yield", "8.6", "SB-24-118", 0), ("To review", "5", "Stage 3", 1)],
-    '<h5>Overall score by plot <small>darker = higher</small></h5>' + heatmap(),
-    '<h5>Top lines <small>avg score</small></h5>' + lst([("", "SB-24-118", "8.6"), ("", "SB-24-073", "8.3"), ("", "SB-23-210", "8.1"), ("w", "SB-24-009", "7.4")])),
-  phone('<div class="p-head"><b>Plot A-12-3</b><small>SB-24-118</small></div>'
+MOCK_BRD = mock("section--dark mock--dark", "In the office and in the trial field", "Set up the trial on screen, score it in the field.",
+  "Breeders lay out the trial, review the scores and rank the entries. Technicians score plots on Android or iOS, offline, and see entry numbers only.",
+  laptop(["Germplasm", "Crosses", "Pipeline", "Trials", "Analysis", "Plant stock", "Ontology"], "Trials", "Trial A · Strawberry 2026", "72 plots · 3 blocks · 24 entries", "Site North",
+    [("Plots scored", "72 / 72", "Complete", 0), ("Entries", "24", "2 are checks", 0), ("Yield heritability", "0.62", "Analysed", 0), ("Outliers", "5", "To review", 1)],
+    '<h5>Field map <small>yield by plot</small></h5>' + heatmap(),
+    '<h5>Selection index <small>top entries</small></h5>' + lst([("", "SB-24-118", "128"), ("", "SB-24-073", "121"), ("", "SB-23-210", "117"), ("w", "SB-24-009", "104")])),
+  phone('<div class="p-head"><b>Plot 27</b><small>Entry 14</small></div>'
         f'<div class="p-photo"><img loading="lazy" src="{img("1530836369250-ef72a3f5cda8", 500)}" alt=""></div>'
         '<div class="p-card">'
         '<div class="p-rate"><span>Yield</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></i></div>'
         '<div class="p-rate"><span>Firmness</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></i></div>'
         '<div class="p-rate"><span>Flavour</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></i></div>'
-        '<div class="p-rate"><span>Disease</span><i><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></i></div>'
         '</div>'
         '<div class="p-field"><label>Note</label><div>Large, glossy fruit</div></div>'
+        '<div class="p-field"><label>Sync</label><div>Saved offline <span>✓</span></div></div>'
         '<div class="p-btn">Save &amp; next plot</div>'))
 
 # Home: one tab per product, each showing that product's laptop + phone screens
 def home_tabs():
     # Scroll-driven: the section pins while scrolling and steps through the four mockups.
-    items = [("irr", "Irrigation &amp; health", "Farm map, valves and scouting", "irrigation.html", "See irrigation &amp; health", PARTS[1]),
-             ("roy", "Plant royalties", "Royalties and grower declarations", "royalty.html", "See plant royalties", PARTS[2]),
-             ("brd", "Breeding", "Trials, pedigrees and plot scoring", "breeding.html", "See breeding management", PARTS[3]),
+    items = [("irr", "Irrigation &amp; health", "Field readings, stock and crop health", "irrigation.html", "See irrigation &amp; health", PARTS[1]),
+             ("roy", "Plant royalties", "Licences, deliveries and royalties", "royalty.html", "See plant royalties", PARTS[2]),
+             ("brd", "Breeding", "Crosses, trials and selection", "breeding.html", "See breeding management", PARTS[3]),
              ("all", "Overview", "All three systems in one view", "#products", "See all three products", PARTS[0])]
     btns, panels = [], []
     for i, (k, label, desc, href, link, (lap, ph)) in enumerate(items):
@@ -440,8 +440,8 @@ def home_tabs():
 """
 
 # ---------------- HOME ----------------
-home = head("AgroSuite — Farm management software for growers, licensors and breeders",
-            "Three connected systems for agriculture: irrigation, fertigation and crop health; plant royalty management; and breeding management.",
+home = head("AgroSuite — Farm management software for breeders, licensors and growers",
+            "Three connected systems for agriculture: irrigation, fertilisation and crop health; plant royalty management; and breeding management.",
             "1495107334309-fcf20504a5ab") + header("index.html") + f'''
   <main id="main">
     <section class="hero" data-enter>
@@ -449,7 +449,7 @@ home = head("AgroSuite — Farm management software for growers, licensors and b
       <div class="hero__shade"></div>
       <div class="wrap hero__in">
         <p class="eyebrow eyebrow--light">Software for open field, greenhouse and nursery</p>
-        <h1>Farm management software for growers, plant licensors and breeders.</h1>
+        <h1>Farm management software for breeders, plant licensors and growers.</h1>
         <p class="lead">Three connected systems: water and crop health on the farm, royalties on every licensed plant, and the breeding trials that create the next variety.</p>
         <div class="hero__actions">
           <a class="btn btn--light" href="contact.html">Book a demo</a>
@@ -466,8 +466,8 @@ home = head("AgroSuite — Farm management software for growers, licensors and b
 
     <div class="marquee" aria-label="What AgroSuite covers">
       <div class="marquee__track">
-        <ul><li>Irrigation scheduling</li><li>Fertigation recipes</li><li>Soil &amp; climate sensors</li><li>Crop scouting</li><li>Spray records</li><li>Variety register</li><li>Licence contracts</li><li>Royalty invoicing</li><li>Cross planning</li><li>Pedigree tracking</li><li>Trial scoring</li></ul>
-        <ul aria-hidden="true"><li>Irrigation scheduling</li><li>Fertigation recipes</li><li>Soil &amp; climate sensors</li><li>Crop scouting</li><li>Spray records</li><li>Variety register</li><li>Licence contracts</li><li>Royalty invoicing</li><li>Cross planning</li><li>Pedigree tracking</li><li>Trial scoring</li></ul>
+        <ul><li>Daily field readings</li><li>Fertiliser stock</li><li>Crop health clinic</li><li>Harvest records</li><li>Offline field apps</li><li>Variety licences</li><li>Delivery tracking</li><li>Royalty invoicing</li><li>Cross planning</li><li>Pedigree tracking</li><li>Trial scoring</li></ul>
+        <ul aria-hidden="true"><li>Daily field readings</li><li>Fertiliser stock</li><li>Crop health clinic</li><li>Harvest records</li><li>Offline field apps</li><li>Variety licences</li><li>Delivery tracking</li><li>Royalty invoicing</li><li>Cross planning</li><li>Pedigree tracking</li><li>Trial scoring</li></ul>
       </div>
     </div>
 
@@ -502,7 +502,7 @@ home = head("AgroSuite — Farm management software for growers, licensors and b
           <ul class="ticks ticks--two">
             <li><b>Cloud hosted</b> and reachable on web and mobile.</li>
             <li><b>Role-based access</b> for growers, agronomists and finance.</li>
-            <li><b>Open API</b> for sensors, ERP and accounting.</li>
+            <li><b>Audit log</b> of every change.</li>
             <li><b>Offline field apps</b> that sync on signal.</li>
           </ul>
         </div>
@@ -528,8 +528,8 @@ home = head("AgroSuite — Farm management software for growers, licensors and b
           <h2>Built for the people who grow, license and breed plants.</h2>
         </div>
         <div class="people">
-          <figure class="pc"><img loading="lazy" src="{img('1530507629858-e4977d30e9e0', 800)}" alt="Woman harvesting leafy greens in a field"><div class="pc__t"><h3>Growers &amp; farms</h3><p>Irrigation, fertigation and spray records.</p></div></figure>
-          <figure class="pc"><img loading="lazy" src="{img('1589923188900-85dae523342b', 800)}" alt="Grower planting young plants through mulch film"><div class="pc__t"><h3>Nurseries</h3><p>Plant counts, licences and declarations.</p></div></figure>
+          <figure class="pc"><img loading="lazy" src="{img('1530507629858-e4977d30e9e0', 800)}" alt="Woman harvesting leafy greens in a field"><div class="pc__t"><h3>Growers &amp; farms</h3><p>Field readings, stock and crop health.</p></div></figure>
+          <figure class="pc"><img loading="lazy" src="{img('1589923188900-85dae523342b', 800)}" alt="Grower planting young plants through mulch film"><div class="pc__t"><h3>Nurseries</h3><p>Orders, delivery notes and royalties.</p></div></figure>
           <figure class="pc"><img loading="lazy" src="{img('1622383563227-04401ab4e5ea', 800)}" alt="Gloved hands holding a young plant with its soil"><div class="pc__t"><h3>Breeders</h3><p>Crosses, pedigrees and trial scores.</p></div></figure>
           <figure class="pc"><img loading="lazy" src="{img('1605000797499-95a51c5269ae', 800)}" alt="Team of workers carrying crates across a field"><div class="pc__t"><h3>Cooperatives</h3><p>Many members, one shared view.</p></div></figure>
         </div>
@@ -540,131 +540,479 @@ home = head("AgroSuite — Farm management software for growers, licensors and b
 ''' + FOOT
 write("index.html", home)
 
-# ---------------- IRRIGATION ----------------
-irr_app = app("Farm view · Today", ["Overview", "Blocks", "Irrigation", "Fertigation", "Scouting", "Spray log", "Reports"], "Irrigation", '''                <div class="app__title"><b>Block B4 · Tomato</b><small>Crop stage: flowering</small></div>
-                <div class="kpis">
-                  <div><small>Soil moisture</small><b>31%</b><i class="ok">In range</i></div>
-                  <div><small>EC</small><b>2.4</b><i class="ok">Target 2.2–2.6</i></div>
-                  <div><small>pH</small><b>6.9</b><i class="warn">Above 6.5</i></div>
-                </div>
-                <div class="sched">
-                  <div class="sched__row"><span>06:00</span><div class="bar" style="--w:42%"></div><em>Valve 3 · 18 min</em></div>
-                  <div class="sched__row"><span>11:30</span><div class="bar bar--n" style="--w:64%"></div><em>Recipe F2 · 26 min</em></div>
-                  <div class="sched__row"><span>16:00</span><div class="bar" style="--w:30%"></div><em>Valve 3 · 12 min</em></div>
-                </div>
-                <div class="alert"><span aria-hidden="true">⚠</span><div><b>pH above target in B4</b>Check acid dosing before the 11:30 fertigation.</div></div>''')
+# ---------------- ROYALTY ----------------
+roy_app = app("Orders &amp; deliveries", ["Dashboard", "Varieties", "Licences", "Orders", "Deliveries", "Reconciliation", "Finance"], "Deliveries", '''                <div class="app__title"><b>Deliveries this week</b><small>Strawberry, blueberry, raspberry</small></div>
+                <div class="chips"><span class="chip"><b>42</b> deliveries</span><span class="chip"><b>18</b> nurseries</span><span class="chip"><b>6</b> countries</span></div>
+                <table class="tbl">
+                  <thead><tr><th>Delivery</th><th>Variety</th><th>Plants</th><th>Royalty</th></tr></thead>
+                  <tbody>
+                    <tr><td>DN-0412</td><td>Strawberry SB-7</td><td>120,000</td><td><i class="ok">Charged</i></td></tr>
+                    <tr><td>DN-0415</td><td>Blueberry BL-3</td><td>18,500</td><td><i class="ok">Paid</i></td></tr>
+                    <tr><td>DN-0418</td><td>Raspberry RS-2</td><td>64,000</td><td><i class="warn">To verify</i></td></tr>
+                    <tr><td>DN-0421</td><td>Strawberry SB-9</td><td>45,000</td><td><i class="warn">Query</i></td></tr>
+                  </tbody>
+                </table>
+                <div class="alert alert--ok"><span aria-hidden="true">✓</span><div><b>Licence checked</b>The nursery is authorised for SB-7 in this country.</div></div>''')
 
-irr = head("Irrigation, fertigation & crop health management — AgroSuite",
-           "Schedule irrigation and fertigation by block, read soil and climate sensors, and keep scouting and spray records for audits.",
+BENEFITS = [
+    ("coins", "Never miss a royalty", "Royalties are charged on the plants actually delivered, and undeclared sales are flagged."),
+    ("tree", "Full plant traceability", "Every delivery creates a planting record, linked to its farm and field."),
+    ("signal", "Works offline in the field", "Growers and field agents keep working without signal, and the apps sync once they are back online."),
+    ("globe", "Multi-country ready", "Currencies such as EUR and INR, tax rules for each country, and three languages."),
+]
+def benefits(h2, items):
+    c = "\n".join(f'          <div class="feat benefit"><div class="feat__ic">{icon(i)}</div><h3>{t}</h3><p>{d}</p></div>' for i, t, d in items)
+    return f'''
+    <section class="section">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Key benefits</p><h2>{h2}</h2></div>
+        <div class="benefits">
+{c}
+        </div>
+      </div>
+    </section>
+'''
+
+# Small live visuals shown beside some modules (sample data)
+def viz(title, note, body, label):
+    return f'''<div class="viz" data-live role="img" aria-label="{label}"><div class="viz__top"><b>{title}</b><small>{note}</small></div>{body}</div>'''
+def vrow(a, b, cls=""): return f'<div class="viz__row"><span>{a}</span><em{" class=" + chr(34) + cls + chr(34) if cls else ""}>{b}</em></div>'
+VIZ_SIM = viz("Royalty simulator", "120,000 plants",
+    vrow("First 50,000 × € 0.10", "€ 5,000") + vrow("Next 50,000 × € 0.08", "€ 4,000") + vrow("Last 20,000 × € 0.06", "€ 1,200") +
+    '<div class="viz__total"><span>Royalty</span><b>€ 10,200</b></div>',
+    "Example of the royalty simulator: a tiered tariff on 120,000 plants gives a royalty of 10,200 euros.")
+VIZ_LIFE = viz("Planting PL-0412", "Strawberry SB-7",
+    '<ol class="viz__line"><li><b>Delivered</b><small>12 Mar 2024 · 120,000 plants</small></li><li><b>Replacement</b><small>5 Sep 2024 · 500 plants</small></li><li><b>Field inspection</b><small>20 Jan 2027</small></li><li><b>Lifecycle extended</b><small>Approved to Mar 2028</small></li></ol>',
+    "Example history of one planting: delivery, replacement, field inspection and an approved lifecycle extension.")
+VIZ_MAP = viz("Field North 3", "4.2 ha",
+    '<svg viewBox="0 0 320 190"><rect width="320" height="190" rx="12" fill="#e4ecd9"/><path d="M0 150 C90 130 190 175 320 140" stroke="#b8d2e6" stroke-width="9" fill="none"/>'
+    '<path d="M196 28 L296 22 L300 104 L214 112 Z" fill="#fff" fill-opacity=".55" stroke="#8fa396" stroke-width="1.5" stroke-dasharray="5 4"/>'
+    '<path class="viz__area pop" style="--d:1.4s" d="M40 40 L170 26 L188 112 L62 126 Z" fill="#2f8f4e" fill-opacity=".28"/>'
+    '<path class="draw" d="M40 40 L170 26 L188 112 L62 126 Z" fill="none" stroke="#2f8f4e" stroke-width="3" stroke-linejoin="round"/>'
+    + "".join(f'<circle class="pop" style="--d:{.4 + i * .3:.1f}s" cx="{x}" cy="{y}" r="6" fill="#fff" stroke="#0f3d2e" stroke-width="3"/>' for i, (x, y) in enumerate([(40, 40), (170, 26), (188, 112), (62, 126)])) +
+    '<text x="114" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#0f3d2e">North 3</text><text x="254" y="72" text-anchor="middle" font-size="13" fill="#5a6a62">North 4</text></svg>',
+    "Example map with the GPS boundary of a field being drawn from four points.")
+VIZ_MATCH = viz("Sales report · March", "Nursery 0031",
+    vrow("DN-0287 · 24,000 plants", "Matched", "ok") + vrow("DN-0291 · 12,500 plants", "Matched", "ok") + vrow("DN-0295 · not in report", "Unreported delivery", "warn") + vrow("Sale of 6,000 · no delivery", "Undeclared sale", "bad"),
+    "Example of a nursery sales report matched against deliveries, with one unreported delivery and one undeclared sale flagged.")
+
+MODULES = [
+ ("varieties", "book", "Variety &amp; licensing management", [
+   "A catalogue of plant categories and varieties: strawberry, raspberry, blueberry, blackberry and more",
+   "Licences per nursery, country and territory: exclusive, semi-exclusive or non-exclusive, with validity periods",
+   "Licences are checked automatically on every order, so only authorised nurseries can supply a variety",
+   "Each variety has its own lifecycle length and claim period"], None),
+ ("agreements", "calc", "Agreements &amp; royalty engine", [
+   "Versioned agreements for licensing, propagation, commercial royalties and R&amp;D fees",
+   "Six calculation methods: per plant, tiered (graduated or volume), percentage, fixed per transaction, per hectare, and combinations, with optional minimums and maximums",
+   "Rules are dated: a new tariff applies from its start date, and past charges are never recalculated",
+   "A royalty simulator tests a tariff before it is activated",
+   "Every charge records exactly how it was calculated"], VIZ_SIM),
+ ("orders", "box", "Ordering &amp; deliveries", [
+   "Growers order several varieties from several nurseries in one order",
+   "R&amp;D fees are calculated automatically, with online or bank payment",
+   "Nurseries accept or reject orders and update production status",
+   "Partial deliveries are supported, and royalties are charged on the plants actually delivered",
+   "The licensor verifies every delivery note, and double charging is impossible"], None),
+ ("genealogy", "tree", "Plant genealogy &amp; lifecycle", [
+   "A planting record for every delivery, linked to the farm and field",
+   "The full history of each planting: replacements, extensions and discontinuation",
+   "Expiry alerts and lifecycle extension requests, approved after a field inspection",
+   "Replacement rules decide whether a new royalty applies"], VIZ_LIFE),
+ ("fields", "pin", "Field &amp; GPS management", [
+   "Farms and fields with GPS boundaries, captured by walking the field or drawing on the map",
+   "Automatic area calculation and boundary history",
+   "A map of all registered fields, with alerts for possible overlaps"], VIZ_MAP),
+ ("verification", "clip", "Field verification app", [
+   "Inspections assigned to field agents",
+   "Works fully offline: GPS position, boundary capture, geo-tagged photos, checklists and reports",
+   "Syncs automatically when back online, including in the background"], None),
+ ("grower-app", "mobile", "Grower mobile app", [
+   "Self-registration, farms and fields, ordering and payments",
+   "Planting confirmation, replacement and extension requests, and claims",
+   "Works offline in the field"], None),
+ ("nursery", "home", "Nursery portal", [
+   "Incoming orders, production updates and delivery notes",
+   "Royalty statements, invoices and online payment",
+   "Sales report uploads and downloadable reports"], None),
+ ("claims", "warn", "Claims &amp; complaints", [
+   "Claims for damaged, wrong, late or missing plants",
+   "Deadlines per variety, with late claims held for approval",
+   "Review, inspection and resolution workflow"], None),
+ ("reconciliation", "scan", "Reconciliation &amp; AI document reading", [
+   "Imports nursery sales reports from Excel, CSV, PDF, photos or email",
+   "AI extraction reads documents and invoices automatically",
+   "Every row is checked by a person before use",
+   "Matching against recorded deliveries flags undeclared sales and unreported deliveries"], VIZ_MATCH),
+ ("finance", "coins", "Finance", [
+   "Multi-currency (EUR, INR and more) with exchange rates and per-country tax rules",
+   "Invoices, partial payments and outstanding balances",
+   "Online payments: Stripe, PayPal and Razorpay (UPI for India)",
+   "Corrections only through approved adjustments, with multi-level approval and separation of duties"], None),
+ ("reports", "chart", "Dashboards &amp; reports", [
+   "Management, financial, operational and reconciliation dashboards with charts",
+   "17 reports: royalties, overdue payments, tax, compliance, unauthorised-propagation alerts and more",
+   "Export to PDF, Excel or CSV"], None),
+ ("notifications", "bell", "Notifications", [
+   "In-app, email, push and SMS (WhatsApp ready)",
+   "Payment-due and expiry reminders",
+   "Editable message templates in English, Italian and Spanish"], None),
+ ("security", "lock", "Administration &amp; security", [
+   "Configurable roles and permissions, and approval levels",
+   "Users, countries, territories, taxes and exchange rates managed from the portal",
+   "Each organisation sees only its own data",
+   "A tamper-evident audit trail of every change",
+   "Light and dark themes, three languages, works on phones"], None),
+]
+# Left tabs: consecutive modules gathered into groups (icon, name, how many modules)
+MOD_GROUPS = [("doc", "Licensing &amp; orders", 3), ("leaf", "Plants &amp; fields", 3), ("users", "Growers &amp; nurseries", 2), ("coins", "Claims &amp; finance", 3), ("shield", "Reports &amp; security", 3)]
+def modules(h2, sub, mods, tabs):
+    groups, n = [], 0
+    for g, (gic, name, size) in enumerate(tabs):
+        part = mods[n:n + size]
+        links = "".join(f'<a href="#{m[0]}">{m[2]}</a>' for m in part)
+        groups.append(f'''            <div class="modtabs__group{" is-open" if g == 0 else ""}">
+              <a class="modtabs__head" href="#{part[0][0]}"><i>{icon(gic)}</i><span>{name}</span><small aria-hidden="true">{n + 1}–{n + size}</small></a>
+              <div class="modtabs__sub"><div>{links}</div></div>
+            </div>''')
+        n += size
+    assert n == len(mods)
+    arts = []
+    for i, (k, ic, t, li, v) in enumerate(mods, 1):
+        lis = "".join(f"<li>{x}</li>" for x in li)
+        arts.append(f'''            <article class="mod{" mod--viz" if v else ""}" id="{k}">
+              <div class="mod__head"><div class="feat__ic">{icon(ic)}</div><h3>{t}</h3><span class="mod__n" aria-hidden="true">{i:02d}</span></div>
+              <div class="mod__body"><ul class="mod__list">{lis}</ul>{v or ""}</div>
+            </article>''')
+    nl = chr(10)
+    return f'''
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Features</p><h2>{h2}</h2><p class="sub">{sub}</p></div>
+        <div class="mods">
+          <nav class="modtabs" aria-label="Modules">
+{nl.join(groups)}
+          </nav>
+          <div class="mods__list">
+{nl.join(arts)}
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+
+def apps():
+    portal = ('<div class="win"><div class="app__bar"><span></span><span></span><span></span><em>Web portal</em></div><div class="win__body">'
+      + vrow("Order OR-1042 · 3 varieties", "Accepted", "ok") + vrow("Order OR-1043 · 1 variety", "In production", "warn") + vrow("Delivery DN-0418", "To verify", "warn") + vrow("Invoice INV-0296", "Paid", "ok") + vrow("Claim CL-0017", "In review", "warn") + '</div></div>')
+    grower = phone('<div class="p-head"><b>New order</b><small>2 nurseries</small></div>'
+      '<div class="p-card"><b>Strawberry SB-7</b><small>Nursery 0031 · 120,000 plants</small></div>'
+      '<div class="p-card"><b>Blueberry BL-3</b><small>Nursery 0044 · 18,500 plants</small></div>'
+      '<div class="p-field"><label>Deliver to</label><div>North farm <span>▾</span></div></div><div class="p-btn">Place order</div>')
+    agent = phone('<div class="p-head"><b>Inspection</b><small>Offline</small></div>'
+      f'<div class="p-photo"><img loading="lazy" src="{img("1530836369250-ef72a3f5cda8", 500)}" alt=""></div>'
+      '<div class="p-field"><label>GPS position</label><div>Recorded <span>✓</span></div></div>'
+      '<div class="p-field"><label>Boundary</label><div>4 points · 4.2 ha</div></div><div class="p-btn">Save report</div>')
+    items = [
+      ("Web portal", "For the licensor and nurseries. Licences, orders, deliveries, finance and reports in the browser, on a computer or a phone.", portal),
+      ("Grower app", "For growers. Register farms and fields, order plants, pay, confirm plantings and send claims. Works offline in the field.", grower),
+      ("Field agent app", "For inspectors. Assigned inspections with boundaries, geo-tagged photos and checklists, recorded fully offline.", agent),
+    ]
+    c = "\n".join(f'          <div class="appcard"><div class="appcard__pic" data-live aria-hidden="true">{pic}</div><div class="appcard__txt"><h3>{t}</h3><p>{d}</p></div></div>' for t, d, pic in items)
+    return f'''
+    <section class="section section--tint" id="apps">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Apps</p><h2>One portal and two mobile apps.</h2></div>
+        <div class="apps">
+{c}
+        </div>
+      </div>
+    </section>
+'''
+
+roy = head("Plant propagation & royalty management — AgroSuite",
+           "License plant varieties, track every plant from nursery to field, and collect every R&D fee and royalty owed, across countries and currencies.",
+           "1464965911861-746a04b4bca6") + header("royalty.html") + '\n  <main id="main">' + page_hero(
+    "1464965911861-746a04b4bca6", "Freshly harvested strawberries", "Plant royalties",
+    "Product 02", "Plant propagation and royalty management.",
+    "One platform to license plant varieties, track every plant from nursery to field, and collect every R&amp;D fee and royalty owed, across countries and currencies.",
+    "See the features") + benefits("From the licence to the last royalty payment.", BENEFITS) + overview(
+    "Orders to royalties", "Every charge starts from a verified delivery.",
+    "Growers order from licensed nurseries, nurseries deliver, and the licensor verifies the delivery note. The royalty follows from the agreement in force on that date.",
+    [("Licences", "checked automatically on every order."), ("Royalties", "charged on the plants actually delivered."), ("Every charge", "records how it was calculated.")],
+    roy_app, rev=True) + modules("Fourteen modules, one record of every plant.",
+    "Pick a group, or scroll through them all.", MODULES, MOD_GROUPS) + MOCK_ROY + apps() + photos("From the nursery tray to the field and the market.", [
+    ("1530836369250-ef72a3f5cda8", "Hand planting seedlings in a propagation tray"),
+    ("1601004890684-d8cbf643f5f2", "A single ripe strawberry"),
+    ("1488459716781-31db52582fe9", "Market stall stacked with fresh fruit and vegetables"),
+]) + others("royalty.html") + cta("1498408040764-ab6eb772a145", "Close-up of a green wheat field at sunset",
+    "See it with your own varieties and nurseries.", "We load a sample of your varieties, licences and tariffs, and follow one order from the nursery to the royalty payment.") + "  </main>\n" + FOOT
+write("royalty.html", roy)
+
+# ---------------- IRRIGATION ----------------
+irr_app = app("Field records · Today", ["Dashboard", "Records", "Reports", "Stock", "Suppliers", "Harvest", "Crop clinic"], "Records", '''                <div class="app__title"><b>South 2 · Strawberry</b><small>Recorded 06:40</small></div>
+                <div class="kpis">
+                  <div><small>Water EC</small><b>2.4</b><i class="ok">In range</i></div>
+                  <div><small>Moisture</small><b>31%</b><i class="ok">In range</i></div>
+                  <div><small>Water pH</small><b>7.9</b><i class="warn">Out of range</i></div>
+                </div>
+                <table class="tbl">
+                  <thead><tr><th>Field</th><th>Recorded by</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>North 3</td><td>Field staff 04</td><td><i class="ok">Complete</i></td></tr>
+                    <tr><td>South 2</td><td>Field staff 02</td><td><i class="warn">Flagged</i></td></tr>
+                    <tr><td>East 1</td><td>Field staff 07</td><td><i class="warn">Missing</i></td></tr>
+                  </tbody>
+                </table>
+                <div class="alert"><span aria-hidden="true">⚠</span><div><b>South 2 is not safe to harvest yet</b>The pre-harvest interval ends on 25 May.</div></div>''')
+
+IRR_BENEFITS = [
+    ("mobile", "Works without signal", "Field staff record readings offline. The app syncs when the signal returns."),
+    ("shield", "Mistakes caught early", "Out-of-range, inconsistent and missing values are flagged as they are entered."),
+    ("box", "Stock you can trace", "Every receipt, transfer and use of fertiliser and pesticide has a record, down to each field."),
+    ("leaf", "Safe to harvest", "Pre-harvest warnings show which treated fields are not ready to pick."),
+]
+
+IRR_MODULES = [
+ ("field-data", "mobile", "Field data collection app", [
+   "An Android app for field staff that works offline and syncs when the signal returns",
+   "Daily readings per field: water EC, water pH, maximum, minimum and mean temperature, moisture, soil pH, soil EC and drainage %",
+   "Checks values on entry: flags out-of-range readings, inconsistent temperatures and missing values",
+   "Staff only see the fields they are allocated to, and the admin sets how far back a reading can be dated",
+   "An entry can't be stored twice, and a second reading for the same field and day goes to the admin for review",
+   "Data on the phone is encrypted"],
+  viz("Daily reading", "South 2", vrow("Water EC · 2.4", "In range", "ok") + vrow("Moisture · 31%", "In range", "ok") + vrow("Water pH · 7.9", "Out of range", "bad") + vrow("Drainage", "Missing", "warn"),
+    "Example daily reading with two values in range, one out of range and one missing.")),
+ ("dashboard", "chart", "Dashboard &amp; monitoring", [
+   "Live overview: submissions today, missing fields, data quality and sync conflicts",
+   "Daily submission tracking per field and per field staff member",
+   "A data quality summary with the flagged records waiting for review"],
+  viz("Today", "12 fields", vrow("Recorded", "10 fields", "ok") + vrow("Missing", "2 fields", "warn") + vrow("Flagged for review", "3 values", "bad"),
+    "Example dashboard: ten of twelve fields recorded, two missing and three values flagged.")),
+ ("field-reports", "doc", "Reports", [
+   "Daily, monthly, per-field and comparison reports",
+   "Missing days are highlighted, with averages, highs and lows for each parameter"],
+  viz("Water EC", "North 3", bars([72, 75, 70, 0, 82, 76, 80], ["Mon", "Tue", "Wed", "–", "Fri", "Sat", "Sun"], "#4aa7d8") + vrow("Thursday", "Missing day", "warn"),
+    "Example weekly chart of water EC with Thursday highlighted as a missing day.")),
+ ("corrections", "clip", "Record review &amp; corrections", [
+   "The admin corrects a value with a reason, and the old and new values are both kept",
+   "Flagged records are marked as reviewed",
+   "Duplicate-day conflicts from the phone are applied or discarded"], None),
+ ("stock", "box", "Fertiliser &amp; pesticide stock", [
+   "One main stockyard, plus stock held at every field",
+   "Receipts, transfers (stockyard to field, field to field), returns, usage and stock-count adjustments",
+   "Stock can never go negative, and mistakes are voided rather than deleted",
+   "A stock card with a running balance, a period statement and low-stock alerts",
+   "Products are fertilisers and pesticides, with active ingredient, pre-harvest interval and re-entry interval"],
+  viz("Stock card", "Calcium nitrate", vrow("Opening balance", "1,200 kg") + vrow("Receipt", "+ 500 kg") + vrow("Transfer to North 3", "− 300 kg") + '<div class="viz__total"><span>Balance</span><b>1,400 kg</b></div>',
+    "Example stock card: 1,200 kilograms, plus a receipt of 500, minus a transfer of 300, leaves 1,400.")),
+ ("suppliers", "users", "Supplier management", [
+   "Supplier records with contact details, tax ID and currency",
+   "Purchase history and spend per supplier",
+   "Multi-currency: EUR, USD, INR and others, with a default currency set by the admin",
+   "Totals are kept per currency and never mixed"], None),
+ ("harvest", "tag", "Harvest recording", [
+   "Daily harvest per field, crop and grade, entered on the web or the phone",
+   "Crops and varieties are assigned to each field, and the grade list can be configured",
+   "Corrections and voids need a reason and are recorded in the audit log",
+   "Harvest summary by crop, field, grade and day"],
+  viz("Harvest · North 3", "Strawberry", vrow("Grade A", "1,240 kg") + vrow("Grade B", "310 kg") + vrow("Grade C", "90 kg") + '<div class="viz__total"><span>Today</span><b>1,640 kg</b></div>',
+    "Example harvest for one field and day: 1,640 kilograms across three grades.")),
+ ("clinic", "leaf", "Crop health clinic", [
+   "<b>Report:</b> field staff report a disease, pest or deficiency with photos from the phone",
+   "<b>Consultation:</b> the agronomist diagnoses from a library of known problems and writes a prescription with product, dose, method, number of sprays and days between them",
+   "<b>Pharmacy:</b> treatments are dispensed from the field's own stock, and the storekeeper sees what each field still needs",
+   "<b>Monitoring:</b> follow-up visits record progress and photos, then the case is resolved, closed or reopened",
+   "<b>Safety:</b> pre-harvest warnings on the web and the phone show which fields are not safe to harvest yet"],
+  viz("Case HC-0117", "South 2",
+    '<ol class="viz__line"><li><b>Reported</b><small>10 May · 3 photos</small></li><li><b>Prescribed</b><small>11 May · 2 sprays, 7 days apart</small></li><li><b>Dispensed</b><small>11 May · from South 2 stock</small></li><li><b>Follow-up visit</b><small>20 May · improving</small></li></ol>' + vrow("Harvest", "Not safe until 25 May", "bad"),
+    "Example health case: reported, prescribed, dispensed and followed up, with harvest not safe until 25 May.")),
+ ("roles", "lock", "Users, roles &amp; security", [
+   "Five roles: administrator, agronomist, storekeeper, field staff, and dashboard viewer with permissions chosen per person",
+   "Each role sees only its own menus and data",
+   "A temporary password must be changed at first login",
+   "Every change is recorded in the audit log"], None),
+ ("administration", "calc", "Administration", [
+   "Fields, field staff and allocations",
+   "Measurement parameters with their ranges, units and decimals",
+   "System settings"], None),
+ ("interface", "mobile", "Look &amp; feel", [
+   "A modern interface with light and dark themes",
+   "Works on desktop and phone screens"], None),
+]
+IRR_GROUPS = [("signal", "Readings &amp; reports", 4), ("box", "Stock &amp; suppliers", 2), ("leaf", "Harvest &amp; health", 2), ("shield", "Users &amp; settings", 3)]
+
+irr = head("Irrigation, fertilisation & crop health management — AgroSuite",
+           "Record daily water and soil readings per field, control fertiliser and pesticide stock, and treat crop health problems from first report to safe harvest.",
            "1586771107445-d3ca888129ff") + header("irrigation.html") + '\n  <main id="main">' + page_hero(
     "1586771107445-d3ca888129ff", "Rows of young crops growing in dark soil", "Irrigation &amp; health",
-    "Product 01", "Irrigation, fertigation and crop health management.",
-    "Give every block the water and nutrients it needs, and keep a full record of scouting and sprays for audits and buyers.",
-    "See the features") + overview(
-    "Daily view", "Every block on the farm, on one screen.",
-    "Growers see what each block needs today, the valves run to plan, and the team is warned the moment a reading leaves its range.",
-    [("Plan by block,", "valve and crop stage."), ("Live readings", "from soil, water and climate sensors."), ("Warnings", "before a problem reaches the crop.")],
-    irr_app) + features("Features", "Everything the farm team needs to water, feed and protect the crop.", [
-    ("drop", "Irrigation scheduling", "Plan runs by block, valve and crop stage. Adjust automatically for soil moisture and the weather forecast."),
-    ("flask", "Fertigation recipes", "Set EC and pH targets per crop stage, build tank mixes and keep a log of every batch applied."),
-    ("signal", "Sensors &amp; weather", "Bring in soil-moisture probes, flow meters and weather stations through the open API."),
-    ("leaf", "Scouting &amp; crop health", "Record pests, disease and plant condition on a phone in the field, with photos and map pins."),
-    ("shield", "Spray &amp; PHI compliance", "Log every spray with product, dose and operator. Pre-harvest intervals are checked before picking."),
-    ("bell", "Alerts &amp; reports", "Get warned when moisture, EC or pH leave their range, and export records for audits and buyers."),
-]) + MOCK_IRR + photos("Made for the people who work the crop every day.", [
+    "Product 01", "Irrigation, fertilisation and crop health management.",
+    "Record water and soil readings in every field, control fertiliser and pesticide stock, and treat crop problems from the first report to a safe harvest.",
+    "See the features") + benefits("From the daily reading to a safe harvest.", IRR_BENEFITS) + overview(
+    "Daily readings", "Know every field's water and soil, every day.",
+    "Field staff record each field once a day. Values are checked as they are entered, so the office sees problems the same day.",
+    [("Water and soil:", "EC, pH, moisture, temperature and drainage."), ("Missing fields", "show up on the dashboard."), ("Corrections", "keep both the old and the new value.")],
+    irr_app) + modules("Eleven modules, one daily record of every field.",
+    "Pick a group, or scroll through them all.", IRR_MODULES, IRR_GROUPS) + MOCK_IRR + photos("Made for the people who work the crop every day.", [
     ("1628352081506-83c43123ed6d", "Farmer spraying a green paddy field"),
     ("1563514227147-6d2ff665a6a0", "Long rows of green crops across rolling fields"),
     ("1416879595882-3373a0480b5b", "Trowel and fresh potting soil"),
-]) + steps("From field map to daily routine in three steps.", [
-    ("Map your farm", "Add blocks, crops, valves and sensors. Import field boundaries or draw them on the map."),
-    ("Plan the season", "Set irrigation programmes and fertigation recipes for each crop stage."),
-    ("Run and record", "The team follows the daily plan in the field app. Every action is logged for audits."),
 ]) + others("irrigation.html") + cta("1592982537447-7440770cbfc9", "Dense green crop beside a ripening field",
-    "See irrigation and crop health with your own blocks.", "We set up a demo farm with your crops and walk your team through a typical day.") + "  </main>\n" + FOOT
+    "See it with your own fields.", "We set up a sample of your fields, crops and products, and walk your team through a typical day.") + "  </main>\n" + FOOT
 write("irrigation.html", irr)
 
-# ---------------- ROYALTY ----------------
-roy_app = app("Royalties · Season 2026", ["Dashboard", "Varieties", "Contracts", "Licensees", "Declarations", "Invoices", "Reports"], "Declarations", '''                <div class="app__title"><b>Declarations · Season 2026</b><small>Strawberry, blueberry, raspberry</small></div>
-                <div class="chips"><span class="chip"><b>42</b> licensees</span><span class="chip"><b>9</b> varieties</span><span class="chip"><b>6</b> territories</span></div>
-                <table class="tbl">
-                  <thead><tr><th>Licensee</th><th>Variety</th><th>Plants</th><th>Status</th></tr></thead>
-                  <tbody>
-                    <tr><td>Grower 0142</td><td>Strawberry SB-7</td><td>120,000</td><td><i class="ok">Invoiced</i></td></tr>
-                    <tr><td>Grower 0217</td><td>Blueberry BL-3</td><td>18,500</td><td><i class="ok">Paid</i></td></tr>
-                    <tr><td>Nursery 0031</td><td>Raspberry RS-2</td><td>64,000</td><td><i class="warn">Declared</i></td></tr>
-                    <tr><td>Grower 0388</td><td>Strawberry SB-9</td><td>45,000</td><td><i class="warn">Due</i></td></tr>
-                  </tbody>
-                </table>
-                <div class="alert alert--ok"><span aria-hidden="true">✓</span><div><b>Invoices ready</b>12 declarations checked against contract rates.</div></div>''')
-
-roy = head("Plant royalty management — AgroSuite",
-           "Manage licensed plant varieties, grower contracts and declarations, and calculate and invoice royalties per season.",
-           "1464965911861-746a04b4bca6") + header("royalty.html") + '\n  <main id="main">' + page_hero(
-    "1464965911861-746a04b4bca6", "Freshly harvested strawberries", "Plant royalties",
-    "Product 02", "Plant royalty management for licensed varieties.",
-    "For breeders, nurseries and variety owners who license plants to growers in many countries. Every plant counted, every royalty invoiced.",
-    "See the features") + overview(
-    "Season view", "Contracts, declarations and invoices in one place.",
-    "See which licensees have declared, what each owes under their contract, and which invoices are paid, for every variety and territory.",
-    [("One register", "of varieties, licences and territories."), ("Online declarations", "from growers and nurseries."), ("Invoices", "calculated from each contract's rates.")],
-    roy_app, rev=True) + features("Features", "Everything a variety owner needs to license plants and collect royalties.", [
-    ("book", "Variety register", "Keep each variety's protection status, trade names, territories and the documents that go with it."),
-    ("doc", "Licence contracts", "Record rates per plant, hectare or tonne, minimums, terms and renewal dates for every licensee."),
-    ("users", "Grower portal", "Licensees declare plants, hectares or production online, so nothing arrives as a spreadsheet."),
-    ("calc", "Royalty calculation", "Royalties are worked out from each contract's rules, per season, variety and territory."),
-    ("coins", "Invoicing &amp; currencies", "Issue invoices in each licensee's currency and follow payment status to the end of the season."),
-    ("chart", "Audit &amp; reports", "Compare declarations with nursery sales and past seasons, and export reports for owners and partners."),
-]) + MOCK_ROY + photos("From the nursery to the grower's field and the market.", [
-    ("1488459716781-31db52582fe9", "Market stall stacked with fresh fruit and vegetables"),
-    ("1559181567-c3190ca9959b", "Two red cherries on a teal background"),
-    ("1471193945509-9ad0617afabf", "Leeks and carrots on display at a market"),
-]) + steps("From a new variety to paid royalties in three steps.", [
-    ("Register varieties and contracts", "Add each variety, its territories and the licence terms agreed with every grower or nursery."),
-    ("Collect declarations", "Licensees declare their plants or production in the portal at the times set in their contract."),
-    ("Calculate and invoice", "Royalties are calculated, invoices issued and payments followed until the season closes."),
-]) + others("royalty.html") + cta("1498408040764-ab6eb772a145", "Close-up of a green wheat field at sunset",
-    "See royalty management with your own varieties.", "We load a sample of your varieties and contracts and show a full season, from declaration to invoice.") + "  </main>\n" + FOOT
-write("royalty.html", roy)
-
 # ---------------- BREEDING ----------------
-br_app = app("Breeding · Programme 2026", ["Programmes", "Crosses", "Seedlings", "Pedigree", "Trials", "Selections", "Releases"], "Pedigree", '''                <div class="app__title"><b>Line SB-24-118</b><small>Strawberry · Selection stage 3</small></div>
-                <svg class="tree" viewBox="0 0 320 130" role="img" aria-label="Pedigree tree with two parents and two trial results">
+br_app = app("Breeding · Programme 2026", ["Germplasm", "Crosses", "Pipeline", "Trials", "Analysis", "Plant stock", "Ontology"], "Germplasm", '''                <div class="app__title"><b>Line SB-24-118</b><small>Strawberry · Stage 2</small></div>
+                <svg class="tree" viewBox="0 0 320 130" role="img" aria-label="Pedigree of line SB-24-118 with two parents above and two offspring below">
                   <g class="tree__lines"><path class="draw" d="M60 22v16h100v20M260 22v16H160M60 92v-16h100v-18M260 92v-16H160"/></g>
                   <g class="tree__nodes">
                     <rect x="20" y="6" width="80" height="22" rx="6"/><text x="60" y="21">SB-19-04</text>
                     <rect x="220" y="6" width="80" height="22" rx="6"/><text x="260" y="21">SB-20-77</text>
                     <rect class="hl" x="110" y="47" width="100" height="24" rx="6"/><text class="hl" x="160" y="63">SB-24-118</text>
-                    <rect x="20" y="88" width="80" height="22" rx="6"/><text x="60" y="103">Trial A · 8.4</text>
-                    <rect x="220" y="88" width="80" height="22" rx="6"/><text x="260" y="103">Trial C · 7.9</text>
+                    <rect x="20" y="88" width="80" height="22" rx="6"/><text x="60" y="103">SB-26-011</text>
+                    <rect x="220" y="88" width="80" height="22" rx="6"/><text x="260" y="103">SB-26-034</text>
                   </g>
                 </svg>
-                <div class="chips"><span class="chip">Yield <b>8.6</b></span><span class="chip">Firmness <b>7.9</b></span><span class="chip">Flavour <b>8.8</b></span><span class="chip">Disease <b>R</b></span></div>''')
+                <div class="chips"><span class="chip">Yield <b>8.6</b></span><span class="chip">Firmness <b>7.9</b></span><span class="chip">Flavour <b>8.8</b></span><span class="chip">Decision <b>Keep</b></span></div>''')
+
+BR_BENEFITS = [
+    ("dna", "One ID for life", "Every line, clone, variety and seedling family keeps a permanent ID, with its names and pedigree."),
+    ("mobile", "Score without signal", "Technicians score plots, scan tags and take photos offline, then sync when back in range."),
+    ("clip", "Fair comparisons", "Randomised field designs and blind scoring keep opinions out of the data."),
+    ("chart", "Decisions on evidence", "Heritability, mixed models and a weighted index show which entries to keep."),
+]
+
+def cross_grid():
+    # rows = mothers, columns = fathers; filled = planned cross
+    on = {(0, 0), (0, 2), (1, 1), (1, 3), (2, 0), (2, 3)}
+    out = [f'<text x="{98 + c * 56}" y="12" font-size="10" text-anchor="middle" fill="#5a6a62">{n}</text>' for c, n in enumerate(["SB-19", "SB-20", "SB-22", "SB-23"])]
+    for r, n in enumerate(["SB-04", "SB-11", "SB-17"]):
+        out.append(f'<text x="0" y="{38 + r * 32}" font-size="10" fill="#5a6a62">{n}</text>')
+        for c in range(4):
+            hit = (r, c) in on
+            out.append(f'<rect class="pop" style="--d:{.2 + (r * 4 + c) * .05:.2f}s" x="{74 + c * 56}" y="{20 + r * 32}" width="48" height="27" rx="7" fill="{"#2f8f4e" if hit else "#fff"}"/>')
+    return f'<svg viewBox="0 0 294 114">{"".join(out)}</svg>'
+
+def block_plan():
+    # three complete blocks: every entry once per block, two of them checks (C1, C2)
+    blocks = [["4", "C1", "2", "6", "1", "C2", "5", "3"], ["C2", "3", "5", "1", "C1", "6", "2", "4"], ["1", "6", "C2", "3", "5", "4", "C1", "2"]]
+    out = []
+    for r, b in enumerate(blocks):
+        for c, e in enumerate(b):
+            chk = e.startswith("C"); x, y = c * 37, r * 36
+            out.append(f'<g class="pop" style="--d:{.2 + (r * 8 + c) * .03:.2f}s"><rect x="{x}" y="{y}" width="33" height="30" rx="7" fill="{"#0f3d2e" if chk else "#fff"}"/><text x="{x + 16.5}" y="{y + 19}" font-size="11" font-weight="600" text-anchor="middle" fill="{"#9fd36a" if chk else "#13221c"}">{e}</text></g>')
+    return f'<svg viewBox="0 0 292 102">{"".join(out)}</svg>'
+
+BR_MODULES = [
+ ("germplasm", "dna", "Germplasm &amp; pedigree", [
+   "<b>Registry:</b> every line, clone, variety and seedling family gets a permanent ID, names and synonyms, with crop naming rules checked automatically",
+   "<b>Pedigree and progeny:</b> see parents, ancestors and offspring, and edit pedigrees for donor material",
+   "<b>Bulk import:</b> load existing germplasm from spreadsheets, with checks before anything is saved",
+   "<b>Lists:</b> saved sets of material to use as parents or trial entries"],
+  viz("SB-24-118", "Strawberry", vrow("Mother", "SB-19-04") + vrow("Father", "SB-20-77") + vrow("Synonym", "Selection 118") + vrow("Naming rule", "Passed", "ok"),
+    "Example germplasm record with mother, father, synonym and a passed naming check.")),
+ ("crossing", "tree", "Crossing", [
+   "<b>Crossing plans:</b> plan crossing blocks as a matrix or as pairs, for each season",
+   "<b>Cross tags:</b> print barcoded tags for every planned cross",
+   "<b>Pollination and harvest:</b> record dates, success and seed harvested, on the web or in the field app",
+   "<b>Generation advance:</b> register the offspring and advance generations in a guided wizard"],
+  viz("Crossing plan", "6 crosses", cross_grid(), "Example crossing matrix of three mothers and four fathers with six planned crosses.")),
+ ("pipeline", "funnel", "Selection pipeline", [
+   "Made for clonal crops",
+   "<b>Your own stages:</b> for example Seedlings, Stage 1, Stage 2 and Elite, set for each programme",
+   "<b>Stage forms:</b> a checklist per stage with must-pass items, weights, a pass score, photos and notes, with starting templates for each crop",
+   "<b>Plant QR tags:</b> scan a plant to open its form and record a keep or discard decision",
+   "<b>Promotion:</b> move kept plants on to the next stage in one step"],
+  viz("Pipeline", "Strawberry", '<ol class="viz__line"><li><b>Seedlings</b><small>1,200 plants</small></li><li><b>Stage 1</b><small>180 kept</small></li><li><b>Stage 2</b><small>24 kept</small></li><li><b>Elite</b><small>3 kept</small></li></ol>',
+    "Example pipeline narrowing from 1,200 seedlings to 180, 24 and finally 3 elite plants.")),
+ ("trials", "clip", "Trials &amp; nurseries", [
+   "<b>Study set-up:</b> entries, checks, locations, seasons and environments",
+   "<b>Field designs:</b> randomised complete blocks, augmented, unreplicated and seedling families, with randomisation",
+   "<b>Field maps and plot labels:</b> see and print the layout"],
+  viz("Field plan", "3 blocks · 2 checks", block_plan(), "Example randomised plan with three blocks, each holding six entries and two checks.")),
+ ("data", "doc", "Data collection", [
+   "<b>Observations:</b> a data entry grid that checks every value against the trait's scale",
+   "<b>Repeated harvests:</b> traits measured many times are combined automatically",
+   "<b>Review:</b> spot outliers and conflicting values, then lock the data when it is approved",
+   "<b>Blind scoring:</b> technicians see entry numbers only, and only for the sites they are assigned to"],
+  viz("Firmness", "Scale 1–9", vrow("Entry 14 · 7", "Valid", "ok") + vrow("Entry 15 · 42", "Off scale", "bad") + vrow("Entry 16 · 3 and 8", "Conflict", "warn"),
+    "Example firmness scores: one valid, one off the scale and one with conflicting values.")),
+ ("field-app", "mobile", "Field app for Android &amp; iOS", [
+   "<b>Works offline:</b> score plots, take photos and notes, then sync when back in range",
+   "<b>In the field:</b> scan plant QR tags, fill in stage forms and record pollinations from cross tags"], None),
+ ("analysis", "chart", "Analysis &amp; selection", [
+   "<b>Mixed-model analysis:</b> BLUEs, BLUPs and heritability for each trait",
+   "<b>Selection index:</b> weighted ranking across traits, with selections saved back to the study"],
+  viz("Selection index", "Trial A", vrow("1 · SB-24-118", "128") + vrow("2 · SB-24-073", "121") + vrow("3 · SB-23-210", "117") + '<div class="viz__total"><span>Selected</span><b>3 of 24</b></div>',
+    "Example selection index ranking three entries, with three of 24 selected.")),
+ ("plant-stock", "box", "Plant stock", [
+   "<b>Seed and plant lots:</b> quantities, movements and full history",
+   "<b>Propagation and plant health:</b> propagate new lots, track health status and quarantine",
+   "<b>Planting from stock:</b> see what a study needs against what is in stock, then take it in one go"],
+  viz("Planting from stock", "Trial A", vrow("In stock", "960 plants") + vrow("Trial needs", "720 plants") + '<div class="viz__total"><span>Left after planting</span><b>240</b></div>',
+    "Example: 960 plants in stock, 720 needed for a trial, 240 left.")),
+ ("ontology", "book", "Traits, methods &amp; scales", [
+   "One controlled catalogue of everything you measure",
+   "The same trait, method and scale definitions for every study"], None),
+ ("workspace", "users", "Administration &amp; customisation", [
+   "<b>Workspaces:</b> each breeding company has its own data, users, branding and words",
+   "<b>Branding:</b> company name, logo and colour, also printed on labels",
+   "<b>Your own terms:</b> rename records everywhere in the app, for example “Trials” instead of “Studies”",
+   "<b>Custom fields:</b> on germplasm, studies, lists and crosses",
+   "<b>Regional settings:</b> language, time zone, date and number formats",
+   "<b>Reference data:</b> programmes, crops, locations and seasons",
+   "<b>Users and roles:</b> built-in and custom roles per programme, plus device and sign-in management",
+   "<b>Activity log:</b> a full audit trail of who changed what, and when",
+   "<b>BrAPI v2:</b> connect standard breeding tools and apps, using personal API tokens"],
+  viz("Your workspace", "Settings", vrow("“Studies” shown as", "Trials") + vrow("Language", "English") + vrow("Date format", "31/12/2026") + vrow("Logo on labels", "On", "ok"),
+    "Example workspace settings with a renamed record type, language, date format and logo on labels.")),
+ ("learning", "play", "Learning &amp; support", [
+   "<b>Guided tours:</b> a tour for every module with text and voice, using your workspace's own words, one at a time or as one complete tour",
+   "<b>User guide:</b> step-by-step instructions for each module, searchable in the app and printable as a PDF"], None),
+]
+BR_GROUPS = [("dna", "Crosses &amp; selection", 3), ("clip", "Trials &amp; analysis", 4), ("box", "Stock &amp; traits", 2), ("users", "Workspace &amp; support", 2)]
+
+ADDONS = [
+ ("shield", "Pipeline &amp; stage gates", "Go/no-go gate reviews with scorecards and recorded evidence."),
+ ("dna", "Advanced breeding", "Backcross programmes towards a recurrent parent, and recurrent selection cycles."),
+ ("globe", "Trial networks", "The same trial across many sites and partners, with combined results."),
+ ("signal", "Phenomics", "Drone and sensor data per plot, as traits and time series."),
+ ("flask", "Genotyping &amp; lab", "Samples, plates, marker panels and lab results linked to germplasm."),
+ ("chart", "Analytics Pro", "Multi-environment analysis, stability and G×E across sites and years."),
+ ("funnel", "Genomic selection", "Train prediction models and rank untested material by breeding value."),
+ ("spark", "AI assistant", "Ask questions about your data in plain language."),
+ ("box", "Seed logistics", "Requests and shipments of seed and plants between sites and partners."),
+ ("rocket", "Variety portfolio", "From candidate to release: registration, protection and licensing."),
+ ("users", "Collaboration", "Tasks, mentions and secure sharing with outside partners."),
+ ("lock", "Enterprise Connect", "Single sign-on with your identity provider, and webhooks to your other systems."),
+]
+def addons():
+    c = "\n".join(f'          <li class="addon"><i>{icon(i)}</i><div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in ADDONS)
+    return f'''
+    <section class="section section--tint" id="add-ons">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">Add-ons</p><h2>Twelve add-ons for when the programme grows.</h2><p class="sub">Start with the core platform. Each add-on is switched on through your subscription.</p></div>
+        <ul class="addons">
+{c}
+        </ul>
+      </div>
+    </section>
+'''
 
 br = head("Breeding management — AgroSuite",
-          "Plan crosses, track pedigrees, score field trials and move the best plant lines toward commercial release.",
+          "Register germplasm, plan crosses, run and score trials offline, and rank the best material for the next stage.",
           "1523348837708-15d4a09cfac2") + header("breeding.html") + '\n  <main id="main">' + page_hero(
     "1523348837708-15d4a09cfac2", "Seedlings growing in black nursery pots", "Breeding",
-    "Product 03", "Breeding management from first cross to new variety.",
-    "Breeders plan the season's crosses, follow every seedling through selection, and compare lines across trial sites.",
-    "See the features") + overview(
-    "Line view", "Every line with its parents, scores and next step.",
-    "Open any seedling or selection to see where it came from, how it scored at each trial site, and what stage of the pipeline it has reached.",
-    [("Full pedigree", "back through every ancestor."), ("Trial scores", "from every site and season."), ("Selection stage", "and the decision behind it.")],
-    br_app) + features("Features", "Everything a breeding programme needs, from the glasshouse to the trial field.", [
-    ("dna", "Cross planning", "Choose parent lines against breeding targets and keep a log of pollinations and seed harvested."),
-    ("tree", "Pedigree tracking", "Trace every seedling and selection back through its parents and grandparents."),
-    ("tag", "Labels &amp; IDs", "Give every seedling, plot and sample its own ID and print barcode labels for the field."),
-    ("clip", "Trial design &amp; scoring", "Lay out trials across sites and score traits on a phone or tablet, offline when needed."),
-    ("funnel", "Selection pipeline", "Move lines through each selection stage, with scores and notes for every decision."),
-    ("rocket", "Release to licensing", "Send a released variety straight into the royalty system, ready for its first licences."),
-]) + MOCK_BRD + photos("From the lab bench to the trial plot.", [
+    "Product 03", "Breeding management from first cross to elite selection.",
+    "Register your germplasm, plan the season's crosses, score trials in the field without signal, and see which entries deserve the next stage.",
+    "See the features") + benefits("Better data behind every selection.", BR_BENEFITS) + overview(
+    "Line view", "Every line with its parents, offspring and scores.",
+    "Open any line, clone or seedling family to see where it came from, what it produced and how it performed.",
+    [("Full pedigree:", "parents, ancestors and offspring."), ("Scores", "checked against each trait's scale."), ("Keep or discard,", "recorded at every stage.")],
+    br_app) + modules("Eleven modules in every workspace.",
+    "Pick a group, or scroll through them all.", BR_MODULES, BR_GROUPS) + addons() + MOCK_BRD + photos("From the lab bench to the trial plot.", [
     ("1582719471384-894fbb16e074", "Scientist working at a microscope in a laboratory"),
     ("1458014854819-1a40aa70211c", "A single green sprout growing from soil"),
     ("1597916829826-02e5bb4a54e0", "Young onion plant being lifted from the soil"),
-]) + steps("From the first cross to a released variety in three steps.", [
-    ("Plan the crosses", "Choose parents against your targets and record every pollination and seed lot."),
-    ("Score the trials", "Plant seedlings and selections across sites and score them in the field app."),
-    ("Select and release", "Advance the best lines stage by stage and release the winner to licensing."),
 ]) + others("breeding.html") + cta("1500382017468-9049fed747ef", "Golden field at sunset",
     "See breeding management with your own programme.", "We import a sample of your crosses and trial data and show a full selection season.") + "  </main>\n" + FOOT
 write("breeding.html", br)
@@ -704,7 +1052,7 @@ ct = head("Book a demo — AgroSuite",
           <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name"></div>
           <fieldset class="field">
             <legend>Systems of interest</legend>
-            <label class="check"><input type="checkbox" name="system" value="Irrigation, fertigation &amp; health"> Irrigation, fertigation &amp; health</label>
+            <label class="check"><input type="checkbox" name="system" value="Irrigation, fertilisation &amp; health"> Irrigation, fertilisation &amp; health</label>
             <label class="check"><input type="checkbox" name="system" value="Plant royalty management"> Plant royalty management</label>
             <label class="check"><input type="checkbox" name="system" value="Breeding management"> Breeding management</label>
           </fieldset>

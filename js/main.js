@@ -107,7 +107,7 @@
   // Tag list-like parts so they slide in one after another, then switch the mockup
   // "live" when it comes into view (or, on the home page, when its tab becomes active).
   var LIST = '.s-kpis > div, .s-list > div, .s-top, .kpis > div, .sched__row, .tbl tbody tr, .alert, .chip, ' +
-             '.p-head, .p-photo, .p-card, .p-field, .p-btn, .p-rate, .app__side span, .s-side span, .app__title, .tree__nodes';
+             '.viz__row, .viz__total, .viz__line li, .p-head, .p-photo, .p-card, .p-field, .p-btn, .p-rate, .app__side span, .s-side span, .app__title, .tree__nodes';
   [].forEach.call(document.querySelectorAll('[data-live]'), function (box) {
     [].forEach.call(box.querySelectorAll(LIST), function (el, i) {
       el.classList.add('li');
@@ -138,7 +138,7 @@
     if (box.classList.contains('is-live')) return;
     void box.offsetWidth; // restart transitions
     box.classList.add('is-live');
-    [].forEach.call(box.querySelectorAll('.s-kpis b, .kpis b, .chip b'), countUp);
+    [].forEach.call(box.querySelectorAll('.s-kpis b, .kpis b, .chip b, .viz__total b'), countUp);
   };
   if ('IntersectionObserver' in window) {
     var liveIO = new IntersectionObserver(function (entries) {
@@ -156,7 +156,7 @@
   // Home: scroll-pinned mockups. Scrolling through the section steps through the tabs;
   // clicking a tab (or arrow keys) jumps to it. On small screens it falls back to plain tabs.
   var scrolly = document.querySelector('.scrolly');
-  var tablist = document.querySelector('[role="tablist"]');
+  var tablist = document.querySelector('.scrolly [role="tablist"]');
   if (tablist) {
     var tabs = [].slice.call(tablist.querySelectorAll('[role="tab"]'));
     var link = document.querySelector('.scrolly__link');
@@ -234,7 +234,7 @@
     // Reveal sections and their contents as they scroll into view, one after another
     var groups = [
       ['.head, .split__text, .scrolly__text, .statement__text, .cta .wrap > *', ''],
-      ['.cards3 > *, .features > *, .steps > *, .people > *, .footer__top > *', ''],
+      ['.cards3 > *, .features > *, .benefits > *, .mods__list > *, .apps > *, .addons > *, .steps > *, .people > *, .footer__top > *', ''],
       ['.split__img, .contact__img', 'wipe'],
       ['.photos3 > *, .split__media:not(:has(.split__img)), .form', 'zoom'],
       ['.mosaic > *', 'zoom'],
@@ -292,6 +292,38 @@
     nav.classList.toggle('is-hidden', y > lastY && y > 300 && menu.hidden && !nav.contains(document.activeElement));
     lastY = y;
   }, { passive: true });
+
+  // Module tabs: open the group being read and highlight its module
+  var modTabs = document.querySelector('.modtabs');
+  if (modTabs && 'IntersectionObserver' in window) {
+    var groupsEl = [].slice.call(modTabs.querySelectorAll('.modtabs__group'));
+    var held = 0; // after a click, ignore the cards that scroll past on the way
+    var mark = function (id) {
+      groupsEl.forEach(function (g) {
+        var hit = false;
+        [].forEach.call(g.querySelectorAll('.modtabs__sub a'), function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          if (on) { hit = true; a.setAttribute('aria-current', 'true'); } else a.removeAttribute('aria-current');
+        });
+        if (hit && !g.classList.contains('is-open') && modTabs.scrollWidth > modTabs.clientWidth) {
+          modTabs.scrollTo({ left: g.offsetLeft - 12, behavior: reduce ? 'auto' : 'smooth' });
+        }
+        g.classList.toggle('is-open', hit);
+      });
+    };
+    mark(groupsEl[0].querySelector('.modtabs__sub a').getAttribute('href').slice(1));
+    modTabs.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      held = Date.now() + 1200;
+      mark(a.getAttribute('href').slice(1));
+    });
+    var modIO = new IntersectionObserver(function (entries) {
+      if (Date.now() < held) return;
+      entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+    }, { rootMargin: '-25% 0px -70% 0px' });
+    [].forEach.call(document.querySelectorAll('.mod'), function (m) { modIO.observe(m); });
+  }
 
   // Reading progress bar
   var bar = document.querySelector('.progress');
