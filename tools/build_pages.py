@@ -449,7 +449,7 @@ home = head("AgroSuite — Farm management software for breeders, licensors and 
       <div class="hero__shade"></div>
       <div class="wrap hero__in">
         <p class="eyebrow eyebrow--light">Software for open field, greenhouse and nursery</p>
-        <h1>Farm management software for breeders, plant licensors and growers.</h1>
+        <h1>A one-stop solution for smarter operations—built for breeders, plant licensors, and growers.</h1>
         <p class="lead">Three connected systems: water and crop health on the farm, royalties on every licensed plant, and the breeding trials that create the next variety.</p>
         <div class="hero__actions">
           <a class="btn btn--light" href="contact.html">Book a demo</a>

@@ -567,7 +567,7 @@ body { background: #fbfaf6; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.035em; }
 h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.04; }
 h3 { letter-spacing: -0.02em; }
-.hero h1 { font-size: clamp(2.8rem, 6.6vw, 6rem); font-weight: 600; line-height: .98; letter-spacing: -0.045em; max-width: 14ch; }
+.hero h1 { font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; max-width: 22ch; }
 .hero--page h1 { font-size: clamp(2.5rem, 5.4vw, 4.8rem); }
 .statement__text { font-family: var(--display); font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; }
 
@@ -697,7 +697,7 @@ input, textarea { border-radius: 14px; background: #fff; }
 }
 @media (max-width: 640px) {
   .hero { min-height: calc(100svh - var(--inset) * 2); }
-  .hero h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+  .hero h1 { font-size: clamp(2rem, 9.6vw, 2.8rem); }
   .features .feat:nth-child(1) { grid-column: auto; }
   .feat { min-height: 0; }
   .btn--primary, .btn--light { padding-right: 8px; }

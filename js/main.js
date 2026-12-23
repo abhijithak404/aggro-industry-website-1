@@ -29,8 +29,12 @@
   var h1 = hero && hero.querySelector('h1');
   if (h1 && !reduceMotion) {
     h1.setAttribute('aria-label', h1.textContent.trim());
-    h1.innerHTML = h1.textContent.trim().split(/\s+/).map(function (w, i) {
-      return '<span class="wm" aria-hidden="true"><span class="wi" style="--i:' + i + '">' + w + '</span></span>';
+    // a long dash also ends a word, so the line can break after it
+    var wi = 0;
+    h1.innerHTML = h1.textContent.trim().replace(/—(?=\S)/g, '—\u200b').split(/\s+/).map(function (w) {
+      return w.split('\u200b').map(function (part) {
+        return '<span class="wm" aria-hidden="true"><span class="wi" style="--i:' + (wi++) + '">' + part + '</span></span>';
+      }).join('');
     }).join(' ');
   }
   var startHero = function () { if (hero) hero.classList.add('is-in'); };
